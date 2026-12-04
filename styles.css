@@ -2430,31 +2430,6 @@ img {
   height: 6px;
 }
 
-.hero-visual-note {
-  position: absolute;
-  right: -1rem;
-  bottom: -0.2rem;
-  z-index: 3;
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border: 1px solid rgba(236, 242, 224, 0.12);
-  border-radius: 12px;
-  background: #1a1d17;
-  color: #f4f6ed;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.83rem;
-  font-weight: 600;
-  line-height: 1.45;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
-}
-
-.hero-visual-note span {
-  color: #8f968a;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.73rem;
-  font-weight: 400;
-}
-
 .home-page .hero-stats {
   grid-column: 1 / -1;
   display: grid;
@@ -2982,9 +2957,6 @@ img {
   .home-page h1 {
     font-size: clamp(4rem, 9vw, 6rem);
   }
-  .hero-visual-note {
-    right: -0.45rem;
-  }
   .home-page main {
     padding-right: 1.5rem;
     padding-left: 1.5rem;
@@ -3110,11 +3082,6 @@ img {
   .home-page .stat-label {
     font-size: 0.56rem;
     line-height: 1.35;
-  }
-  .hero-visual-note {
-    right: -0.25rem;
-    padding: 0.6rem 0.7rem;
-    font-size: 0.72rem;
   }
   .home-page .grid {
     grid-template-columns: 1fr;
