@@ -1,16 +1,4 @@
 
-// Smooth scroll for same-page anchors
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const id = a.getAttribute('href').slice(1);
-    const el = document.getElementById(id);
-    if(el){
-      e.preventDefault();
-      el.scrollIntoView({behavior:'smooth', block:'start'});
-    }
-  });
-});
-
 // Simple click tracking for affiliate links
 window.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[data-affiliate]').forEach(a => {
@@ -26,8 +14,12 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// Subtle mouse follow glow effect
+// Subtle mouse follow glow effect on the homepage for fine pointers only
 document.addEventListener('DOMContentLoaded', () => {
+  if (!document.body.classList.contains('home-page') || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    return;
+  }
+
   const glow = document.createElement('div');
   glow.className = 'mouse-glow';
   glow.style.cssText = `
@@ -35,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     width: 400px;
     height: 400px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(0, 212, 170, 0.06) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(199, 243, 109, 0.06) 0%, transparent 70%);
     pointer-events: none;
     z-index: -1;
     transform: translate(-50%, -50%);
@@ -57,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
     glow.style.opacity = '0';
   });
 
-  // Smooth animation loop
   function animateGlow() {
     glowX += (mouseX - glowX) * 0.1;
     glowY += (mouseY - glowY) * 0.1;
@@ -131,10 +122,11 @@ document.addEventListener('DOMContentLoaded', () => {
       
       statNumbers.forEach(stat => {
         const text = stat.textContent;
-        const match = text.match(/(\d+)/);
+        const match = text.match(/^([^\d]*)([\d,]+)(.*)$/);
         if (match) {
-          const finalNum = parseInt(match[0]);
-          const suffix = text.replace(/[\d,]/g, '');
+          const prefix = match[1];
+          const finalNum = parseInt(match[2].replace(/,/g, ''), 10);
+          const suffix = match[3];
           let current = 0;
           const duration = 1500;
           const startTime = performance.now();
@@ -145,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Ease out cubic
             const easeProgress = 1 - Math.pow(1 - progress, 3);
             current = Math.floor(finalNum * easeProgress);
-            stat.textContent = current.toLocaleString() + suffix;
+            stat.textContent = prefix + current.toLocaleString() + suffix;
             
             if (progress < 1) {
               requestAnimationFrame(animate);
