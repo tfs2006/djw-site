@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ANAMNESIS  •  The Live Transmission  /  David J Woodbury</title>
+<meta name="theme-color" content="#060a0c">
+<meta name="description" content="ANAMNESIS: The Live Transmission. The full interactive show by David J Woodbury. Four acts, 25 fragments, 1 encore, 2 hours 14 minutes.">
+<meta property="og:title" content="ANAMNESIS: The Live Transmission">
+<meta property="og:description" content="Enter the full interactive show. Four acts, 25 fragments, 1 encore.">
+<meta property="og:image" content="https://davidjwoodbury.com/assets/anamnesis/house.jpg">
+<meta property="og:url" content="https://davidjwoodbury.com/anamnesis-live/">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="house.css">
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+<symbol id="seal" viewBox="0 0 80 80">
+<path d="M35 12a28.5 28.5 0 0 0 .5 56M45 12a28.5 28.5 0 0 1 0 56M40 1l-3 22 6 8-5 8 5 8-5 7 2 25M1 40h22M57 40h22M13 26l8 5M59 49l8 5M14 55l8-5M58 30l8-5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="40" cy="40" r="4" fill="currentColor"/>
+</symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 2.8 21 12 5 21.2Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h5v18H5zM14 3h5v18h-5z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 5v14l12-7ZM18 5v14" fill="currentColor" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M2 5h2m4 0h14M2 12h2m4 0h14M2 19h2m4 0h14" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M2 9V2h7m6 0h7v7m0 6v7h-7m-6 0H2v-7" stroke-width="1.5" stroke="currentColor" fill="none"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Zm14-1q4 4 0 8m3-11q7 7 0 14" stroke-width="1.5" stroke="currentColor" fill="none"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M2 5h10m4 0h6M2 12h4m4 0h12M2 19h12m4 0h4" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="14" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="19" r="2"/></g></symbol>
+</defs></svg>
+<main id="theater">
+<div id="frame"><canvas id="picture" width="1920" height="1080" aria-label="ANAMNESIS theatrical projections"></canvas></div>
+<section id="entry">
+<div class="poster"></div>
+<header><div class="crest"><svg><use href="#seal"/></svg><span>03:33 &nbsp; / &nbsp; WITNESS ADMISSION</span></div>
+<button data-desk><svg><use href="#sliders"/></svg>Show controls</button></header>
+<div id="billing">
+<div class="over">A theatrical experience by David J Woodbury</div>
+<h1>ANAMNESIS</h1>
+<h2><i></i>The Live Transmission<i></i></h2>
+<div class="data">Four acts <b>·</b> 25 fragments <b>·</b> 1 encore <b>·</b> 2h 14m</div>
+<div class="actions"><button class="primary" id="enter"><svg><use href="#play"/></svg>Begin transmission</button>
+<button data-order><svg><use href="#list"/></svg>Running order</button></div>
+</div>
+<footer><span>Contains moving light, static and unsettling imagery. <a href="../" style="color:inherit">davidjwoodbury.com</a></span><span class="z">Case 01 &nbsp; / &nbsp; The Mirror File</span></footer>
+</section>
+<section id="transport" hidden>
+<div class="toprail"><button id="home" title="Return to admission"><svg><use href="#seal"/></svg>ANAMNESIS</button><button data-desk><svg><use href="#sliders"/></svg>Show controls</button></div>
+<div class="footrail"><div class="meta"><div><div id="detail"></div><div id="title"></div></div><div class="clock"><span id="at">00:00:00</span><span> &nbsp; / &nbsp; </span>02:14:00</div></div>
+<div id="rail"><div id="ticks"></div><input type="range" value="0" min="0" max="8040" step=".01" id="seek" aria-label="Seek the entire show"></div>
+<div class="bar">
+<button id="prev" title="Previous section ["><svg style="transform:rotate(180deg)"><use href="#next"/></svg></button>
+<button id="toggle" title="Play or pause (Space)"><svg><use id="icon" href="#play"/></svg></button>
+<button id="nextBtn" title="Next section ]"><svg><use href="#next"/></svg></button>
+<button id="mute" title="Mute (M)"><svg><use href="#sound"/></svg></button>
+<input type="range" aria-label="Show volume" id="volume" min="0" max="1" step=".01" value=".85">
+<button id="jump">To song</button><span class="spacer"></span>
+<button data-order title="Running order (R)"><svg><use href="#list"/></svg><span>Running order</span></button>
+<button id="fullBtn" title="Fullscreen (F)"><svg><use href="#full"/></svg></button>
+</div>
+</div>
+</section>
+<section id="finish" hidden><svg><use href="#seal"/></svg><div class="over">ANAMNESIS</div><h3>The transmission has ended.</h3><button id="again" class="primary">Return to admission</button></section>
+<aside id="drawer" hidden><div class="mhead"><button data-order>Running order</button><button data-desk>Show controls</button><button title="Close panel" id="close">×</button></div>
+<div id="order" class="scroll"><p class="sub">Choose a scene or jump straight to its recording.</p><div id="lineup"></div></div>
+<div id="desk" class="scroll" hidden>
+<div class="live"><div id="liveStatus"></div><h3 id="liveTitle"></h3><div id="liveTime"></div>
+<div class="cmd"><button class="primary" id="go">Go</button><button id="skip">Next cue</button><button id="out">Projector ↗</button><button id="wall">File wall ↗</button></div>
+<div id="prompt"></div><div id="coming"></div></div>
+<p class="sub" id="relay"></p>
+<h4>Playback</h4>
+<label><input type="checkbox" id="separate" checked disabled>Web edition: individual song files, streamed as needed</label>
+<label><input type="checkbox" id="lines" checked>Project David’s spoken lines as captions</label>
+<label><input type="checkbox" id="manual">Wait for GO before each song</label>
+<label><input type="checkbox" id="waitEncore">Wait for GO before WHITEOUT</label>
+<label><input type="checkbox" id="skipBreak">Skip the 15-minute tape change</label>
+<p class="sub">This web edition streams each section as needed, so the full show can play in your browser. Headphones and fullscreen are recommended. Use Projector to open a clean output and double-click that window for fullscreen.</p>
+<h4>Witness cards</h4>
+<p class="sub">Optional. Enter approved aliases only. Separate entries with commas. Blanks use fictional examples. Entries stay in this tab.</p>
+<label class="field">13 &nbsp; Remembered place<input id="place" maxlength="32" placeholder="The passage under Stillwater"></label>
+<label class="field">16 &nbsp; Aliases for review<input id="names" maxlength="140" placeholder="L. North, Witness 03"></label>
+<label class="field">24 &nbsp; Names offered to the Voice<input id="answers" maxlength="140" placeholder="Echo, The Witness"></label>
+<h4>Optional camera</h4>
+<p class="sub">Use only with permission. Show a three-second delayed picture for the hands in 04 and the audience in 16. No microphone, upload or saved footage. Frame the shot before each entrance.</p>
+<button id="cam">Enable camera</button><div id="camnote"></div>
+<h4>Keys</h4><p class="sub">Space &nbsp; Play or pause &nbsp; · &nbsp; Enter &nbsp; GO<br>[ &nbsp; ] &nbsp; Previous or next section<br>← &nbsp; → &nbsp; Seek ten seconds &nbsp; · &nbsp; M &nbsp; Mute<br>R &nbsp; Running order &nbsp; · &nbsp; C &nbsp; Show controls<br>F &nbsp; Fullscreen &nbsp; · &nbsp; Esc &nbsp; Close panel</p>
+</div></aside>
+<div id="alert" role="status" hidden></div>
+</main>
+<script src="book.js"></script><script src="audio/levels.js"></script><script src="art/world.js"></script>
+<script src="light.js"></script><script src="projection.js"></script><script src="archive.js"></script><script src="run.js"></script>
+</body></html>

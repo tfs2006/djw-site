@@ -1,0 +1,75 @@
+*{box-sizing:border-box}html,body,main,#entry,#transport,#frame,#finish,.poster{width:100%;height:100%;position:absolute;inset:0;margin:0;overflow:hidden}
+:root{color-scheme:dark;--paper:#eeede4;--mint:#bceacc;--brass:#d1bd9a;--rule:#ffffff24;--mono:'Consolas','Courier New',monospace}
+body{font:15px Arial,sans-serif;color:var(--paper);background:black}
+[hidden]{display:none!important}
+button{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:12px;color:inherit;background:none;cursor:pointer;border:0;outline-offset:4px;padding:12px;transition:color .2s,background-color .2s}
+button:hover{color:var(--mint)}button:focus-visible{outline:1px solid var(--mint)}
+svg{height:20px;width:20px;flex-shrink:0}
+#frame,#finish{display:flex;justify-content:center;align-items:center;flex-direction:column}
+#picture{width:min(100%,177.77778vh);height:auto;aspect-ratio:16/9;background:black;display:block}
+.poster{background:linear-gradient(90deg,#030607bd,#03060738 46%,transparent 69%),linear-gradient(0deg,#030607f5,transparent 26%,transparent 80%,#03060780),url('art/house.jpg') center 39%/cover no-repeat,#050a0c;animation:breathe 32s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.038)}}
+header,footer,.toprail,.meta,.bar,.mhead,.cmd{display:flex;align-items:center;justify-content:space-between}
+header,footer{position:absolute;left:5.7vw;right:5.7vw;z-index:1}
+header{top:4vh}.crest{display:flex;align-items:center;gap:18px;color:var(--brass);font:12px var(--mono);letter-spacing:2.4px}
+.crest svg{width:48px;height:48px}
+header button,.actions button,.toprail button,.bar button,.primary,.mhead button{font:600 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:2.4px}
+header button{background:#05080988;border:1px solid #eae0d345;padding:14px 18px}
+#billing{position:absolute;left:6%;top:50%;transform:translateY(-44%);text-shadow:0 2px 25px #000}
+.over{font:500 clamp(10px,.87vw,17px) Arial,sans-serif;color:#e5d2b3;letter-spacing:.235em;text-transform:uppercase}
+h1,h2,h3,p{font-weight:400;margin:0}
+h1{font:normal clamp(36px,6.6vw,162px)/1.15 'Times New Roman',serif;letter-spacing:.105em;margin:2.5vh 0 1.5vh -.03em;color:#f3f1e7}
+h2{display:flex;align-items:center;justify-content:space-between;width:calc(100% - .5em);gap:1.5vw;text-transform:uppercase;color:var(--mint);font:400 clamp(12px,1.04vw,26px) Arial,sans-serif;letter-spacing:.48em}
+h2 i{height:1px;background:#bceacc75;flex:1}
+.data{font:clamp(14px,1.14vw,22px) Georgia,serif;color:#dcdcd4;letter-spacing:.05em;margin:6.5vh 0 3.2vh}.data b{color:var(--brass);padding:0 .62vw}
+.actions{display:flex;gap:14px}.actions button{min-height:56px;padding:17px clamp(17px,1.7vw,32px);border:1px solid #eff6e459;background:#0a0e1190;letter-spacing:1.9px}
+button.primary,.actions .primary{background:#e7e4d6;color:#0c1815;border:1px solid #e7e4d6}
+.primary:hover,.actions .primary:hover{background:#c4eccf;color:#061208}
+footer{bottom:5vh;color:#bcbebc;font:13px Arial,sans-serif;letter-spacing:.04em}.z,#detail,#liveStatus,#liveTime,h4,.ph,#prompt small,#coming small{font:12px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--brass)}
+#transport{display:flex;flex-direction:column;justify-content:space-between;opacity:1;transition:opacity .36s}
+.toprail,.footrail{padding:2.1vh 4vw;background:linear-gradient(#000e,transparent)}.toprail{padding-bottom:6vh}.footrail{padding-top:9vh;padding-bottom:3vh;background:linear-gradient(transparent,#020406ed 64%)}
+#home{font:19px 'Times New Roman';letter-spacing:6px}#home svg{width:33px;height:33px;color:var(--brass)}
+.quiet #transport{opacity:0;cursor:none}.quiet #transport button,.quiet #transport input{pointer-events:none}
+.meta{align-items:end}#title{font:clamp(24px,2.1vw,40px) Georgia,serif;margin-top:6px}
+.clock{font:14px var(--mono);color:#afb5b3}.clock #at{color:var(--paper)}
+#rail{position:relative;padding:8px 0}input[type=range]{margin:0;cursor:pointer;accent-color:var(--paper)}#seek{width:100%;height:24px;display:block;position:relative;appearance:none;background:linear-gradient(90deg,var(--mint) var(--pct),#ffffff42 var(--pct)) center/100% 4px no-repeat;--pct:0%}
+#seek::-webkit-slider-thumb{background:#e3ffe4;appearance:none;border-radius:50%;height:12px;width:12px}
+#ticks>i{position:absolute;height:7px;width:2px;background:#080808;top:16px;z-index:1;pointer-events:none}
+#volume{width:95px;height:4px;margin:0 14px 0 5px}
+#toggle svg{width:29px;height:29px}.bar button{min-height:44px}#mute.off svg{opacity:.4}
+.spacer{flex:1}#jump{color:var(--mint);letter-spacing:1px;font-size:11px}
+aside{width:min(470px,100%);height:100%;position:absolute;right:0;top:0;display:flex;flex-direction:column;background:#0b1012fa;border-left:1px solid var(--rule);box-shadow:-20px 0 80px #0007;z-index:5}
+.scroll{overflow-y:auto;scrollbar-color:#404b4a transparent;flex:1;padding:10px 26px 36px}
+.mhead{padding:12px;border-bottom:1px solid var(--rule)}.mhead button{color:#939b98;letter-spacing:1px}.mhead button.on{color:var(--mint)}.mhead #close{font-size:25px;font-weight:400}
+h4,.ph{color:var(--mint);margin:27px 0 13px;font-size:13px;letter-spacing:1.6px}
+.piece{display:flex;border-bottom:1px solid var(--rule);align-items:center}
+.piece button:first-child{justify-content:start;flex:1;font:17px Georgia,serif;text-align:left;padding:11px 0}
+.piece strong{color:var(--brass);font:13px var(--mono);width:22px;flex-shrink:0}
+.piece .song{font:12px var(--mono);padding:10px 4px;gap:4px;color:#c1cbc5}.song svg{width:13px;height:13px}
+.piece.active{background:#33463c}.piece.active button{color:var(--mint)}
+.live{border-bottom:1px solid var(--rule);padding:12px 0 18px}.live h3{font:27px Georgia,serif;margin:12px 0}
+#liveTime{color:#d0d9d7;letter-spacing:1px}
+.cmd{margin:20px 0;gap:8px}.cmd button,#cam{border:1px solid #ffffff3d;flex:1;font-size:13px;padding:12px 6px}
+#prompt small,#coming small{display:block;font-size:11px;margin-bottom:5px}
+#prompt{font:20px/1.35 Georgia,serif}#coming,.sub,#camnote{color:#b3bcba;font-size:14px;line-height:1.5;margin-top:16px}
+label{display:flex;gap:10px;align-items:center;margin:13px 0;font-size:14px;line-height:1.4}
+label input[type=checkbox]{accent-color:var(--mint);width:17px;height:17px}
+label.field{display:block;color:#d3d9d5}label.field input{width:100%;background:#10181b;color:#eee;border:1px solid #ffffff2b;margin:6px 0;padding:11px;font-size:16px}
+#cam{padding:12px 17px;margin-top:10px}
+#alert{position:absolute;top:14%;left:50%;transform:translateX(-50%);background:#14211ff2;color:#eee;padding:14px;max-width:90%;z-index:8}
+#finish{background:#060a0c;gap:24px}#finish>svg{color:var(--brass);height:65px;width:65px}#finish h3{font:clamp(24px,4vw,66px) Georgia;text-align:center}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+.poster{background-position:62% top;background-image:linear-gradient(0deg,#030607 0%,#030607e6 24%,#03060722 75%,#03060777),url('art/house.jpg');background-size:cover,auto 75%;background-repeat:no-repeat}
+#billing{left:6%;top:auto;bottom:12%;transform:none;width:88%}h1{font-size:11.5vw;letter-spacing:.08em;margin:15px 0 8px}h2{font-size:2.5vw;letter-spacing:.38em}.over{font-size:2.05vw}.actions{flex-wrap:wrap;gap:10px}.actions button{font-size:10px;padding:11px;letter-spacing:1px;min-height:45px}.data{font-size:3.25vw;margin:22px 0 19px}.crest span,footer .z,.bar button span,#volume{display:none}footer{font-size:11px;bottom:4%}.bar button{padding:8px;letter-spacing:.5px}.clock{font-size:11px;flex-shrink:0}.meta{gap:10px}#detail{letter-spacing:.6px;font-size:10px}#title{font-size:18px}.toprail button,#home{font-size:10px;letter-spacing:1px;padding:7px}#home svg{height:25px;width:25px}
+}
+@media(max-height:550px) and (orientation:landscape){
+#billing{bottom:15%;width:auto}.poster{background-size:cover;background-position:center}
+h1{font-size:6vw;margin:7px 0}h2{font-size:1.5vw}.over,.data{font-size:1.4vw}.data{margin:15px 0}.actions button{min-height:36px;padding:8px 13px;font-size:9px}.actions button svg{height:13px;width:13px}
+}
+@media(prefers-reduced-motion:reduce){.poster{animation:none}}
+@media(max-aspect-ratio:3/4){.poster{background-position:76% top}.actions{gap:8px}.actions button{padding:10px 8px;gap:6px;letter-spacing:.75px}.actions button svg{width:16px}}
+@media(min-width:1025px){
+ main:has(#drawer:not([hidden])) #transport,main:has(#drawer:not([hidden])) #frame{width:calc(100% - 470px)}
+ main:has(#drawer:not([hidden])) #picture{max-width:100%}
+ main:has(#drawer:not([hidden])) .bar button span{display:none}
+}
