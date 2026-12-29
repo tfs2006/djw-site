@@ -329,6 +329,7 @@
 .anam-order{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:30px}
 .anam-order ol{line-height:2;padding-left:1.4em}
 .anam-note{color:#b7ab92;font-size:.95rem}
+.anam-video{width:100%;height:auto;display:block;border-radius:14px;background:#000;aspect-ratio:16/9}
 </style>
 </head>
 <body class="home-page">
@@ -340,6 +341,7 @@
       </a>
       <ul class="nav-links">
         <li><a href="#anamnesis">ANAMNESIS</a></li>
+        <li><a href="#watch">Watch</a></li>
         <li><a href="#running-order">Running Order</a></li>
         <li><a href="#touring">Touring</a></li>
         <li><a href="#tools">Tools</a></li>
@@ -358,13 +360,26 @@
       <p class="anam-data">Four acts &middot; 25 Fragments &middot; 1 encore &middot; 2h 14m</p>
       <p class="anam-lede">A theatrical experience by David J Woodbury. Twenty-five drawers. Twenty-five tapes. One chair. David carries the recorder into a room of mirrors, and the audience is admitted as Witnesses. By the final count, the Voice is no longer asking for a name. It is asking for a frequency.</p>
       <div class="anam-actions">
-        <a class="anam-btn" href="#touring">Book the transmission</a>
+        <a class="anam-btn" href="#watch">Watch the stage preview</a>
+        <a class="anam-btn ghost" href="#touring">Book the transmission</a>
         <a class="anam-btn ghost" href="#running-order">See the running order</a>
         <a class="anam-btn ghost" href="/fragment-whiteout.html">Read WHITEOUT</a>
       </div>
       <p class="anam-note">Contains static, shifting lights and unsettling imagery. Participation is always optional. You may watch in silence.</p>
     </div>
   <main>
+    <section class="anam-sec" id="watch" aria-labelledby="watch-heading">
+      <div class="anam-wrap">
+        <p class="anam-kicker">Watch</p>
+        <h2 id="watch-heading">Stage preview</h2>
+        <p>74 seconds inside the room. A first look at the stage and the visual styles of ANAMNESIS: The Live Transmission, with part of the closing song. It reveals the final image.</p>
+        <video class="anam-video" controls playsinline preload="metadata" poster="assets/anamnesis/stage-preview-poster.jpg">
+          <source src="assets/anamnesis/stage-preview.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="assets/anamnesis/stage-preview.mp4">Download the stage preview</a>.
+        </video>
+        <p class="anam-note">Sound on. Contains static, shifting lights and unsettling imagery.</p>
+      </div>
+    </section>
     <section class="anam-sec" aria-labelledby="acts-heading">
       <div class="anam-wrap">
         <p class="anam-kicker">The show</p>
