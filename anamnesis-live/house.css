@@ -67,6 +67,30 @@ label.field{display:block;color:#d3d9d5}label.field input{width:100%;background:
 h1{font-size:6vw;margin:7px 0}h2{font-size:1.5vw}.over,.data{font-size:1.4vw}.data{margin:15px 0}.actions button{min-height:36px;padding:8px 13px;font-size:9px}.actions button svg{height:13px;width:13px}
 }
 @media(prefers-reduced-motion:reduce){.poster{animation:none}}
+#loading,#loadError{position:absolute;left:50%;transform:translateX(-50%);text-align:center;background:#081113ed;z-index:9;color:var(--paper);padding:12px 18px;max-width:92%;border:1px solid var(--rule)}
+#loading{top:35%}
+#loadError{top:15%;width:max-content;line-height:1.6}
+#loadError a,.world a{color:var(--mint)}
+.world{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+#finish{overflow:auto;padding:16px}
+@media(max-width:420px){
+ .bar button{padding-inline:6px}
+ #jump{font-size:10px}
+ .mhead{padding:6px}
+ .mhead button{padding:11px 6px;font-size:10px}
+ .scroll{padding-inline:16px}
+ .cmd{display:grid;grid-template-columns:1fr 1fr}
+ .clock{white-space:nowrap}
+ .toprail button,#home{gap:5px;font-size:9px}
+}
+@media(max-height:425px) and (orientation:landscape){
+ #billing{top:50%;bottom:auto;transform:translateY(-50%)}
+ header{top:2vh}
+ header button{padding:7px 12px}
+ .crest svg{width:34px;height:34px}
+ footer{bottom:2vh;font-size:10px}
+ #finish{gap:12px}
+}
 @media(max-aspect-ratio:3/4){.poster{background-position:76% top}.actions{gap:8px}.actions button{padding:10px 8px;gap:6px;letter-spacing:.75px}.actions button svg{width:16px}}
 @media(min-width:1025px){
  main:has(#drawer:not([hidden])) #transport,main:has(#drawer:not([hidden])) #frame{width:calc(100% - 470px)}

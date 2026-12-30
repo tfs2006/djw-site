@@ -1,4 +1,33 @@
 
+// Keep the existing list accessible without JavaScript. On narrow displays
+// turn it into a disclosure once all controls are wired.
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.querySelector('.anam-nav-toggle');
+  if (!button) return;
+  const nav = button.closest('nav');
+  const menu = document.getElementById(button.getAttribute('aria-controls'));
+  const open = () => button.getAttribute('aria-expanded') === 'true';
+  const close = () => button.setAttribute('aria-expanded', 'false');
+  button.addEventListener('click', () => button.setAttribute('aria-expanded', String(!open())));
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) close();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (open() && !nav.contains(event.target)) close();
+  });
+  document.addEventListener('focusin', event => {
+    if (open() && !nav.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (open() && event.key === 'Escape') {
+      close();
+      button.focus();
+    }
+  });
+  window.matchMedia('(max-width: 1199px)').addEventListener('change', close);
+  button.hidden = false;
+});
+
 // Simple click tracking for affiliate links
 window.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[data-affiliate]').forEach(a => {

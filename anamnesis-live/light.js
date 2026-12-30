@@ -2,12 +2,27 @@
 class Light {
  constructor(width,height){
   this.canvas=document.createElement("canvas"); this.canvas.width=width;this.canvas.height=height;
-  const g=this.g=this.canvas.getContext("webgl2",{antialias:false,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
   this.stills={};
-  for(const [id,[file,dep]] of Object.entries(PLATES)){
-   let pic=new Image(),depth=new Image();pic.src='data:image/jpeg;base64,'+file;depth.src='data:image/png;base64,'+dep
-   this.stills[id]={pic,depth}
-  }
+  this.lastPicture=new Image()
+  this.lastPicture.src='art/house.jpg'
+  try{this.init()}catch(error){this.g=null;console.warn('Using canvas projection.',error)}
+  this.canvas.addEventListener('webglcontextlost',()=>{this.g=null})
+  this.prepare(BOOK[0].shots[0].pic)
+ }
+ prepare(id){
+  const pair=window.PLATES?.[id]
+  if(!pair)return
+  let m=this.stills[id]
+  if(m&&(!m.failed||performance.now()<m.failed+5000))return m
+  const pic=new Image(),depth=new Image()
+  m=this.stills[id]={pic,depth}
+  pic.onerror=depth.onerror=()=>{m.failed=performance.now()}
+  pic.src=pair[0]
+  if(this.g)depth.src=pair[1]
+  return m
+ }
+ init(){
+  const g=this.g=this.canvas.getContext("webgl2",{antialias:false,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
   if(!g)return
   const program=g.createProgram()
   const compile=(kind,src)=>{
@@ -125,7 +140,7 @@ class Light {
   g.useProgram(program)
   let par=n=>g.getUniformLocation(program,n)
   this.v=(n,...a)=>g.uniform4f(par(n),...a)
-  g.uniform1i(par('plate'),0);g.uniform1i(par('relief'),1);g.uniform2f(par('dim'),width,height)
+  g.uniform1i(par('plate'),0);g.uniform1i(par('relief'),1);g.uniform2f(par('dim'),this.canvas.width,this.canvas.height)
   let va=[],idx=[],cols=200,rows=124
   for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
    va.push(i/cols,j/rows)
@@ -139,8 +154,8 @@ class Light {
   g.clearColor(0,0,0,1);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL)
  }
  bind(id){
-  const g=this.g,m=this.stills[id]
-  if(!m||!m.pic.naturalWidth||!m.depth.naturalWidth)return false
+  const g=this.g,m=this.prepare(id)
+  if(!m||!m.pic.complete||!m.pic.naturalWidth||!m.depth.complete||!m.depth.naturalWidth)return false
   for(let i=0;i<2;i++){
    g.activeTexture(g.TEXTURE0+i)
    if(!m[i]){
@@ -153,8 +168,12 @@ class Light {
   return true
  }
  paint(ctx,id,opt){
-  const g=this.g,m=this.stills[id]
-  if(!m||!m.pic.naturalWidth)return
+  const g=this.g,m=this.prepare(id)
+  if(!m?.pic.complete||!m.pic.naturalWidth){
+   if(this.lastPicture.complete&&this.lastPicture.naturalWidth)ctx.drawImage(this.lastPicture,0,0,1920,1080)
+   return
+  }
+  this.lastPicture=m.pic
   const {t,a,z,k,p,b,r,lum,panels,storm}=opt,v=this.v
   const ar=m.pic.naturalWidth/m.pic.naturalHeight
   const hall=/^(stage|c[259]|l[15]|veil|empty|aisle|choir|three|corridor)$/.test(id)
@@ -167,7 +186,7 @@ class Light {
   let scaleX=2*zoom*Math.max(1,ar/1.77778),scaleY=2*zoom*Math.max(1,1.77778/ar)
   let cx=.5+.015*(2*p-1)*Math.sin(z*4.23)
   let cy=bias+.011*(2*p-1)
-  if(!g||g.isContextLost()){
+  if(!g||g.isContextLost()||!m.depth.complete||!m.depth.naturalWidth){
     ctx.save();ctx.globalAlpha=Math.min(lum,1);ctx.drawImage(m.pic,960-960*scaleX*cx,540-540*scaleY*cy,960*scaleX,540*scaleY);ctx.restore();return
   }
   g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)

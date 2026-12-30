@@ -58,7 +58,7 @@ class Drawers {
   }
   g.drawImage(this.build,0,0)
   if(n>=1&&o.phase==='song'){
-   const power=LEVELS[o.key].power[Math.floor(t*12)]||0
+   const power=window.LEVELS?.[o.key]?.power[Math.floor(t*12)]||0
    g.save()
    g.translate((n-1)%5*384,Math.floor((n-1)/5)*216)
    const spill=g.createLinearGradient(0,0,0,130)

@@ -8,7 +8,10 @@
 <meta property="og:description" content="Enter the full interactive show. Four acts, 25 fragments, 1 encore.">
 <meta property="og:image" content="https://davidjwoodbury.com/assets/anamnesis/house.jpg">
 <meta property="og:url" content="https://davidjwoodbury.com/anamnesis-live/">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="house.css">
+<link rel="canonical" href="https://davidjwoodbury.com/anamnesis-live/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="house.css?v=2">
+<link rel="preload" as="image" href="art/david.jpg">
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
@@ -56,7 +59,8 @@
 </div>
 </div>
 </section>
-<section id="finish" hidden><svg><use href="#seal"/></svg><div class="over">ANAMNESIS</div><h3>The transmission has ended.</h3><button id="again" class="primary">Return to admission</button></section>
+<section id="finish" hidden><svg><use href="#seal"/></svg><div class="over">ANAMNESIS</div><h3>The transmission has ended.</h3><button id="again" class="primary">Return to admission</button>
+<nav class="world" aria-label="World of Anamnesis"><a href="/">Home</a><a href="/fragment-whiteout.html">Read WHITEOUT</a><a href="/fragment-whiteout-game/">Play WHITEOUT</a></nav></section>
 <aside id="drawer" hidden><div class="mhead"><button data-order>Running order</button><button data-desk>Show controls</button><button title="Close panel" id="close">×</button></div>
 <div id="order" class="scroll"><p class="sub">Choose a scene or jump straight to its recording.</p><div id="lineup"></div></div>
 <div id="desk" class="scroll" hidden>
@@ -82,7 +86,10 @@
 <h4>Keys</h4><p class="sub">Space &nbsp; Play or pause &nbsp; · &nbsp; Enter &nbsp; GO<br>[ &nbsp; ] &nbsp; Previous or next section<br>← &nbsp; → &nbsp; Seek ten seconds &nbsp; · &nbsp; M &nbsp; Mute<br>R &nbsp; Running order &nbsp; · &nbsp; C &nbsp; Show controls<br>F &nbsp; Fullscreen &nbsp; · &nbsp; Esc &nbsp; Close panel</p>
 </div></aside>
 <div id="alert" role="status" hidden></div>
+<div id="loading" role="status" hidden>Buffering…</div>
+<div id="loadError" role="alert" hidden>The show could not load. <a href="">Reload the show</a> or <a href="/#watch">watch the preview</a>.</div>
 </main>
-<script src="book.js"></script><script src="audio/levels.js"></script><script src="art/world.js"></script>
-<script src="light.js"></script><script src="projection.js"></script><script src="archive.js"></script><script src="run.js"></script>
+<script src="book.js"></script><script async src="audio/levels.js"></script><script src="art/world.js?v=2"></script>
+<script src="light.js?v=2"></script><script src="projection.js?v=2"></script><script src="archive.js?v=2"></script><script src="run.js?v=2"></script>
+<script>if(!document.getElementById('enter').onclick || !window.PLATES)document.getElementById('loadError').hidden=false</script>
 </body></html>

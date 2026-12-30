@@ -57,8 +57,11 @@ class Projection{
   const k=+o.key||26, song=o.phase==='song',intro=o.phase==='intro',out=o.phase==='outro',hold=o.phase==='hold',remain=o.dur-t
   let i=Math.max(0,o.shots.findLastIndex(x=>x.at<=t)),shot=o.shots[i],last=o.shots[i+1]?.at||o.dur, age=t-shot.at,until=last-t
   let id=shot.pic,p=limit(age/(last-shot.at)),z=k*59+i*7+(intro?1:0),r=t/o.dur,flag=phone(o,t)
-  let energy=LEVELS[o.key]
-  let b=song?['bass','power','high'].map(s=>{let a=energy[s],ix=Math.floor(12*t),v=frac(12*t);return ((a[ix]||0)*(1-v)+(a[ix+1]||0)*v)}):[.09,.3,.12]
+  // Fetch only the next shots and let the browser cache each image independently.
+  this.beam.prepare(o.shots[i+1]?.pic)
+  if(!o.shots[i+1])this.beam.prepare(BOOK[BOOK.indexOf(o)+1]?.shots[0]?.pic)
+  let energy=window.LEVELS?.[o.key]
+  let b=song&&energy?['bass','power','high'].map(s=>{let a=energy[s],ix=Math.floor(12*t),v=frac(12*t);return ((a[ix]||0)*(1-v)+(a[ix+1]||0)*v)}):[.09,.3,.12]
   let vname,vt=t,film=false
   if(song&&[12,13,18,19,20,26].includes(k)) {vname=o.key;film=id==='film'||k===26}
   if(id.startsWith('clip')){vname=id;vt=age;film=vt<7.95;id=({clip4:'three',clip7:'palm',clip2:'corridor',clip5:'c4',clip1:'tape',clip3:'archive',clip8:'phones',clip6:'tape'})[id]||'stage'}

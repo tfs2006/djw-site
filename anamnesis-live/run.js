@@ -7,6 +7,16 @@ const states={intro:'Testimony',outro:'Transition',hold:'Interval',song:'Recordi
 let idx=0,started=false,playing=false,pausedAtGate=false,output=null,srcReady=false,scanning=false,runId=0,first=true,lastFrame=0,lastHud=0,lastTouch=0,tipTimer=0,lastFlag='',busy=false
 let camera=null,delay=[],capTimer=0,standby=false
 let continuous=true
+let buffering=false,bufferTimer=0,retryAt=null
+function buffer(active){
+ if(buffering===active)return
+ buffering=active;clearTimeout(bufferTimer)
+ if(active){
+  scene.video.pause()
+  bufferTimer=setTimeout(()=>{if(buffering)$('loading').hidden=false},400)
+ }else $('loading').hidden=true
+}
+const running=()=>playing&&!buffering&&!deck.paused&&!deck.seeking&&deck.readyState>=2
 const info=()=>BOOK[idx],at=()=>limit((deck.currentTime||0)-(continuous?info().start:0),0,info().dur)
 const straight=()=>!$('separate').checked&&!$('manual').checked&&!$('waitEncore').checked
 const msg=(s,ms=4000)=>{$('alert').textContent=s;$('alert').hidden=false;clearTimeout(tipTimer);tipTimer=setTimeout(()=>$('alert').hidden=true,ms)}
@@ -37,7 +47,7 @@ $('cam').onclick=async()=>{
 }
 function relay(force=false){
  if(!connected)return
- let o=info(),t=at(),payload={key:o.key,phase:o.phase,t,dur:o.dur,playing:playing&&started&&!deck.paused,...phone(o,t)}
+ let o=info(),t=at(),payload={key:o.key,phase:o.phase,t,dur:o.dur,playing:started&&running(),...phone(o,t)}
  let flag=[o.key,o.phase,payload.playing,payload.buzz,payload.face].join('/')
  if(!force&&flag===lastFlag||busy)return
  lastFlag=flag;busy=true
@@ -88,27 +98,32 @@ function display(){
 }
 async function sound(){
  const token=++runId;playing=true;pausedAtGate=false
- try{await deck.play();if(token===runId)playing=true}
+ buffer(true)
+ try{await deck.play();if(token!==runId)return;buffer(false)}
  catch(e){
   if(token!==runId)return
-  playing=false
-  msg(e.name==='NotAllowedError'?'Press Play to continue the show.':'Audio unavailable. Check '+info().file,7500)
+  if(deck.error){audioFailed();return}
+  pause()
+  msg(e.name==='NotAllowedError'?'Press Play to continue the show.':'Playback interrupted. Press Play to retry.',7500)
  }
  hud();relay()
 }
 function pause(){
- ++runId;playing=false;deck.pause();scene.video.pause();hud();showUI();relay()
+ ++runId;playing=false;buffer(false);deck.pause();scene.video.pause();hud();showUI();relay()
 }
 function go(i,t=0,play=true,gate=false){
  if(i<0)i=0
  if(i>=BOOK.length){end();return}
- display();idx=i;runId++;let o=info();deck.pause();playing=false;first=false;pausedAtGate=gate
+ display();idx=i;runId++;let o=info();deck.pause();scene.video.pause();buffer(false);playing=false;first=false;pausedAtGate=gate
+ $('alert').hidden=true;retryAt=null
  continuous=straight()
  const file=new URL(continuous?'audio/House.m4a':o.file,document.baseURI).href
- if(deck.src!==file){
+ if(deck.src!==file||deck.error){
   deck.src=file;deck.load()
  }
- deck.currentTime=(continuous?o.start:0)+limit(t,0,o.dur-.01)
+ const offset=limit(t,0,o.dur-.01)
+ deck.currentTime=(continuous?o.start:0)+offset
+ scene.beam.prepare(o.shots.findLast(shot=>shot.at<=offset)?.pic)
  if(!continuous&&BOOK[i+1]){warmup.preload='auto';warmup.src=BOOK[i+1].file}
  if(play)sound()
  if(!play)showUI()
@@ -116,7 +131,9 @@ function go(i,t=0,play=true,gate=false){
 }
 function toggle(){
  if(!started){go(0);return}
- if(playing)pause();else sound()
+ if(playing)pause()
+ else if(deck.error||retryAt!==null)go(idx,retryAt??at(),true)
+ else{$('alert').hidden=true;sound()}
 }
 function next(){
  let i=idx+1
@@ -134,15 +151,20 @@ function follow(){
 }
 deck.ontimeupdate=follow
 deck.onended=()=>{if(started&&deck.ended){if(continuous)end();else next()}}
-deck.onerror=()=>{if(!started)return
+deck.onwaiting=deck.onseeking=()=>{if(playing)buffer(true)}
+deck.onplaying=deck.onseeked=()=>{if(playing&&!deck.paused&&!deck.seeking&&deck.readyState>=2)buffer(false)}
+function audioFailed(){
+ if(!started||!deck.error||retryAt!==null)return
  if(continuous){$('separate').checked=true;msg('Continuous track unavailable. Switching to individual files.');go(idx,at(),playing);return}
- pause();msg('Unable to load '+info().file+'. Keep the Show folder together.',8500)}
+ retryAt=at();pause();msg('Audio interrupted. Press Play to retry this section.',8500)
+}
+deck.onerror=audioFailed
 for(let id of ['separate','waitEncore','manual'])$(id).onchange=()=>{
  if(started&&continuous!==straight())go(idx,at(),playing,pausedAtGate)
 }
 deck.volume=.85
 function end(){
- pause();started=false;$('finish').hidden=false;$('transport').hidden=true;cameraOff()
+ pause();started=false;closePanel();$('alert').hidden=true;$('finish').hidden=false;$('transport').hidden=true;cameraOff()
  for(let win of [wing,output])if(win&&!win.closed)win.document.querySelector('canvas')?.getContext('2d').clearRect(0,0,1920,1080)
 }
 function home(){
@@ -155,7 +177,7 @@ function cueText(el,name,copy){
 }
 function hud(){
  let o=info(),t=started?at():0,u=o.start+t,unit=o.act==='Interval'?'Tape change':o.act==='Encore'?'Encore':'Act '+o.act+'  /  '+o.key
- let label=unit+'  •  '+states[o.phase],status=pausedAtGate?'Awaiting GO':playing?'On air':started?'Paused':'Ready'
+ let label=unit+'  •  '+states[o.phase],status=pausedAtGate?'Awaiting GO':buffering?'Buffering':playing?'On air':started?'Paused':'Ready'
  $('title').textContent=o.title;$('detail').textContent=label
  $('liveStatus').textContent=status+'   /   '+label
  $('liveTitle').textContent=o.title
@@ -173,7 +195,13 @@ function hud(){
  }else $('coming').replaceChildren()
  for(let e of document.querySelectorAll('.piece'))e.classList.toggle('active',started&&e.dataset.key===o.key)
 }
-function fs(){if(document.fullscreenElement)document.exitFullscreen();else $('theater').requestFullscreen?.().catch(()=>msg('Fullscreen is unavailable.'))}
+async function fs(){
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen()
+  else await $('theater').requestFullscreen()
+ }catch{msg('Fullscreen is unavailable in this browser. Try rotating your device.')}
+}
+if(!document.fullscreenEnabled)$('fullBtn').hidden=true
 function seek(s){
  let point=limit(s,0,fullLength-.05),i=BOOK.findLastIndex(u=>u.start<=point)
  go(i,point-BOOK[i].start,playing)
@@ -213,7 +241,8 @@ window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return
  let key=e.key.toLowerCase()
  if(key==='escape'){closePanel();return}
- if(e.target.tagName==='INPUT'&&['text','range'].includes(e.target.type))return
+ if(e.target.tagName==='INPUT'&&(['text','range'].includes(e.target.type)||key===' '))return
+ if(e.target.closest('a')||key===' '&&e.target.closest('button')&&e.target.matches(':focus-visible')&&e.target.id!=='toggle')return
  if(key==='enter'&&e.target.closest('button')&&e.target.matches(':focus-visible'))return
  if(key==='c'){panel('desk');return}
  if(key==='r'){panel('order');return}
@@ -233,7 +262,7 @@ function draw(ts){
  if(ts-lastTouch>2450&&$('drawer').hidden&&playing&&!scanning)document.body.classList.add('quiet')
  if(ts-lastFrame<(playing?30:90))return
  lastFrame=ts
- scene.render(info(),at(),playing&&!deck.paused,options())
+ scene.render(info(),at(),running(),options())
  if(output&&!output.closed){let el=output.document.querySelector('canvas');if(el)el.getContext('2d').drawImage(view,0,0)}
  if(wing&&!wing.closed){let el=wing.document.querySelector('canvas');if(el)fileWall.render(el,info(),at(),view)}
 }
