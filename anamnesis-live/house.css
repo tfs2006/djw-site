@@ -22,6 +22,12 @@ h1{font:normal clamp(36px,6.6vw,162px)/1.15 'Times New Roman',serif;letter-spaci
 h2{display:flex;align-items:center;justify-content:space-between;width:calc(100% - .5em);gap:1.5vw;text-transform:uppercase;color:var(--mint);font:400 clamp(12px,1.04vw,26px) Arial,sans-serif;letter-spacing:.48em}
 h2 i{height:1px;background:#bceacc75;flex:1}
 .data{font:clamp(14px,1.14vw,22px) Georgia,serif;color:#dcdcd4;letter-spacing:.05em;margin:6.5vh 0 3.2vh}.data b{color:var(--brass);padding:0 .62vw}
+#selection{margin:5vh 0 2.8vh}
+#selectionMeta{font:12px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--brass)}
+#selectionTitle{font:clamp(26px,2.5vw,48px)/1.15 Georgia,serif;margin-top:8px}
+#beginning{gap:9px;color:var(--mint);font-size:14px;padding:12px 0;min-height:44px;margin-top:6px}
+#beginning svg{transform:rotate(180deg);width:14px;height:14px}
+#beginning:hover{text-decoration:underline;text-underline-offset:4px}
 .actions{display:flex;gap:14px}.actions button{min-height:56px;padding:17px clamp(17px,1.7vw,32px);border:1px solid #eff6e459;background:#0a0e1190;letter-spacing:1.9px}
 button.primary,.actions .primary{background:#e7e4d6;color:#0c1815;border:1px solid #e7e4d6}
 .primary:hover,.actions .primary:hover{background:#c4eccf;color:#061208}
@@ -59,10 +65,19 @@ label.field{display:block;color:#d3d9d5}label.field input{width:100%;background:
 #alert{position:absolute;top:14%;left:50%;transform:translateX(-50%);background:#14211ff2;color:#eee;padding:14px;max-width:90%;z-index:8}
 #finish{background:#060a0c;gap:24px}#finish>svg{color:var(--brass);height:65px;width:65px}#finish h3{font:clamp(24px,4vw,66px) Georgia;text-align:center}
 @media(max-width:820px),(max-aspect-ratio:1/1){
+#selection{margin:24px 0 16px}
+#selectionMeta{font-size:11px;letter-spacing:1.4px}
+#selectionTitle{font-size:clamp(21px,6.3vw,34px)}
+#beginning{margin-top:2px;font-size:13px}
 .poster{background-position:62% top;background-image:linear-gradient(0deg,#030607 0%,#030607e6 24%,#03060722 75%,#03060777),url('art/house.jpg');background-size:cover,auto 75%;background-repeat:no-repeat}
 #billing{left:6%;top:auto;bottom:12%;transform:none;width:88%}h1{font-size:11.5vw;letter-spacing:.08em;margin:15px 0 8px}h2{font-size:2.5vw;letter-spacing:.38em}.over{font-size:2.05vw}.actions{flex-wrap:wrap;gap:10px}.actions button{font-size:10px;padding:11px;letter-spacing:1px;min-height:45px}.data{font-size:3.25vw;margin:22px 0 19px}.crest span,footer .z,.bar button span,#volume{display:none}footer{font-size:11px;bottom:4%}.bar button{padding:8px;letter-spacing:.5px}.clock{font-size:11px;flex-shrink:0}.meta{gap:10px}#detail{letter-spacing:.6px;font-size:10px}#title{font-size:18px}.toprail button,#home{font-size:10px;letter-spacing:1px;padding:7px}#home svg{height:25px;width:25px}
 }
 @media(max-height:550px) and (orientation:landscape){
+#billing:has(#selection:not([hidden])){top:50%;bottom:auto;transform:translateY(-50%)}
+#selection{margin:14px 0}
+#selectionMeta{font-size:10px;letter-spacing:1.25px}
+#selectionTitle{font-size:20px;margin-top:4px}
+#beginning{margin:0;min-height:34px;padding:8px 0;font-size:12px}
 #billing{bottom:15%;width:auto}.poster{background-size:cover;background-position:center}
 h1{font-size:6vw;margin:7px 0}h2{font-size:1.5vw}.over,.data{font-size:1.4vw}.data{margin:15px 0}.actions button{min-height:36px;padding:8px 13px;font-size:9px}.actions button svg{height:13px;width:13px}
 }

@@ -4,7 +4,9 @@ const view=$('picture'),scene=new Projection(view),fileWall=new Drawers()
 let wing=null
 const deck=new Audio(),warmup=new Audio(),connected=location.origin==='http://127.0.0.1:3333',fullLength=8040
 const states={intro:'Testimony',outro:'Transition',hold:'Interval',song:'Recording'}
-let idx=0,started=false,playing=false,pausedAtGate=false,output=null,srcReady=false,scanning=false,runId=0,first=true,lastFrame=0,lastHud=0,lastTouch=0,tipTimer=0,lastFlag='',busy=false
+const fragment=new URLSearchParams(location.search).get('fragment')?.toLowerCase()
+const admission=Math.max(0,BOOK.findIndex(o=>o.phase==='song'&&(o.key==='E'?'whiteout':o.key)===fragment))
+let idx=admission,started=false,playing=false,pausedAtGate=false,output=null,srcReady=false,scanning=false,runId=0,first=true,lastFrame=0,lastHud=0,lastTouch=0,tipTimer=0,lastFlag='',busy=false
 let camera=null,delay=[],capTimer=0,standby=false
 let continuous=true
 let buffering=false,bufferTimer=0,retryAt=null
@@ -22,6 +24,18 @@ const straight=()=>!$('separate').checked&&!$('manual').checked&&!$('waitEncore'
 const msg=(s,ms=4000)=>{$('alert').textContent=s;$('alert').hidden=false;clearTimeout(tipTimer);tipTimer=setTimeout(()=>$('alert').hidden=true,ms)}
 const poster=()=>!$('entry').hidden
 const nowText=()=>stamp(info().start+at())
+if(admission){
+ const song=BOOK[admission]
+ const act=song.key==='E'?'Encore':'Act '+song.act
+ const part=song.key==='E'?act:act+' / Fragment '+song.key
+ $('overview').hidden=true
+ $('selection').hidden=$('beginning').hidden=false
+ $('selectionMeta').textContent=part+'  ·  '+stamp(song.dur).slice(3)
+ $('selectionTitle').textContent=song.title
+ document.querySelector('#entry .z').textContent=act+' / '+acts[song.act]
+ $('enter').setAttribute('aria-describedby','selectionMeta selectionTitle')
+ document.title=song.title+' • '+part+' / ANAMNESIS Live'
+}
 function options(){
  let parse=el=>$(el).value.split(',').map(s=>s.trim().slice(0,19)).filter(Boolean)
  let old=delay.findLast(row=>row.clock<performance.now()-3000)
@@ -129,8 +143,17 @@ function go(i,t=0,play=true,gate=false){
  if(!play)showUI()
  hud();lastFrame=0;relay()
 }
+function needsGo(i,entering=false){
+ const cue=BOOK[i]
+ return $('manual').checked&&cue?.phase==='song'||$('waitEncore').checked&&cue?.key==='E'&&(entering||cue.phase==='intro')
+}
+function begin(){
+ const gate=needsGo(admission,true)
+ go(admission,0,!gate,gate)
+ if(gate)msg('Awaiting GO. Press Play or Enter to start the recording.',6500)
+}
 function toggle(){
- if(!started){go(0);return}
+ if(!started){begin();return}
  if(playing)pause()
  else if(deck.error||retryAt!==null)go(idx,retryAt??at(),true)
  else{$('alert').hidden=true;sound()}
@@ -138,7 +161,7 @@ function toggle(){
 function next(){
  let i=idx+1
  if(BOOK[i]?.phase==='hold'&&$('skipBreak').checked)i++
- let gate=$('manual').checked&&BOOK[i]?.phase==='song'||$('waitEncore').checked&&BOOK[i]?.key==='E'&&BOOK[i]?.phase==='intro'
+ let gate=needsGo(i)
  go(i,0,!gate,gate)
 }
 function follow(){
@@ -160,15 +183,20 @@ function audioFailed(){
 }
 deck.onerror=audioFailed
 for(let id of ['separate','waitEncore','manual'])$(id).onchange=()=>{
+ updateEntryLabel()
  if(started&&continuous!==straight())go(idx,at(),playing,pausedAtGate)
 }
+function updateEntryLabel(){
+ if(admission)$('enterLabel').textContent=(needsGo(admission,true)?'Cue ':'Play ')+(BOOK[admission].key==='E'?'encore':'fragment')
+}
+updateEntryLabel()
 deck.volume=.85
 function end(){
  pause();started=false;closePanel();$('alert').hidden=true;$('finish').hidden=false;$('transport').hidden=true;cameraOff()
  for(let win of [wing,output])if(win&&!win.closed)win.document.querySelector('canvas')?.getContext('2d').clearRect(0,0,1920,1080)
 }
 function home(){
- end();idx=0;first=true;pausedAtGate=false;closePanel()
+ end();idx=admission;first=true;pausedAtGate=false;closePanel()
  $('entry').hidden=false;$('finish').hidden=true;hud()
 }
 function cueText(el,name,copy){
@@ -193,7 +221,7 @@ function hud(){
   let nc2=nc||future.cues[0],left=nc?nc2.t-t:o.dur-t
   cueText($('coming'),'Next    ·    '+Math.max(0,Math.ceil(left))+'s   /   '+nc2.role,nc2.line)
  }else $('coming').replaceChildren()
- for(let e of document.querySelectorAll('.piece'))e.classList.toggle('active',started&&e.dataset.key===o.key)
+ for(let e of document.querySelectorAll('.piece'))e.classList.toggle('active',(started||admission>0)&&e.dataset.key===o.key)
 }
 async function fs(){
  try{
@@ -211,10 +239,12 @@ $('seek').oninput=()=>{scanning=true;let v=+$('seek').value;$('at').textContent=
 $('seek').onchange=()=>{scanning=false;seek(+$('seek').value);$('seek').blur()}
 $('volume').oninput=()=>{deck.volume=+$('volume').value;if(deck.muted)mute()}
 $('mute').onclick=mute;$('fullBtn').onclick=fs
-$('go').onclick=$('toggle').onclick=toggle
+$('go').onclick=()=>started?toggle():go(admission)
+$('toggle').onclick=toggle
 $('prev').onclick=()=>go(idx-1);$('nextBtn').onclick=$('jump').onclick=()=>go(idx+1)
 $('skip').onclick=()=>{let s=info().cues.find(c=>c.t>at()+.4);if(s)go(idx,s.t,true);else go(idx+1)}
-$('enter').onclick=()=>go(0);$('home').onclick=$('again').onclick=home
+$('enter').onclick=begin;$('beginning').onclick=()=>go(0)
+$('home').onclick=$('again').onclick=home
 $('transport').ondblclick=e=>{if(e.target===$('transport'))fs()}
 $('transport').onclick=e=>{if(e.target!==$('transport'))return;if(!$('drawer').hidden){closePanel();return}showUI()}
 $('entry').onclick=e=>{if(!e.target.closest('button'))closePanel()}

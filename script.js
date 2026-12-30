@@ -1,33 +1,3 @@
-
-// Keep the existing list accessible without JavaScript. On narrow displays
-// turn it into a disclosure once all controls are wired.
-document.addEventListener('DOMContentLoaded', () => {
-  const button = document.querySelector('.anam-nav-toggle');
-  if (!button) return;
-  const nav = button.closest('nav');
-  const menu = document.getElementById(button.getAttribute('aria-controls'));
-  const open = () => button.getAttribute('aria-expanded') === 'true';
-  const close = () => button.setAttribute('aria-expanded', 'false');
-  button.addEventListener('click', () => button.setAttribute('aria-expanded', String(!open())));
-  menu.addEventListener('click', event => {
-    if (event.target.closest('a')) close();
-  });
-  document.addEventListener('pointerdown', event => {
-    if (open() && !nav.contains(event.target)) close();
-  });
-  document.addEventListener('focusin', event => {
-    if (open() && !nav.contains(event.target)) close();
-  });
-  document.addEventListener('keydown', event => {
-    if (open() && event.key === 'Escape') {
-      close();
-      button.focus();
-    }
-  });
-  window.matchMedia('(max-width: 1199px)').addEventListener('change', close);
-  button.hidden = false;
-});
-
 // Simple click tracking for affiliate links
 window.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[data-affiliate]').forEach(a => {
@@ -41,51 +11,6 @@ window.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-});
-
-// Subtle mouse follow glow effect on the homepage for fine pointers only
-document.addEventListener('DOMContentLoaded', () => {
-  if (!document.body.classList.contains('home-page') || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    return;
-  }
-
-  const glow = document.createElement('div');
-  glow.className = 'mouse-glow';
-  glow.style.cssText = `
-    position: fixed;
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(199, 243, 109, 0.06) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: -1;
-    transform: translate(-50%, -50%);
-    transition: opacity 0.3s ease;
-    opacity: 0;
-  `;
-  document.body.appendChild(glow);
-
-  let mouseX = 0, mouseY = 0;
-  let glowX = 0, glowY = 0;
-
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    glow.style.opacity = '1';
-  });
-
-  document.addEventListener('mouseleave', () => {
-    glow.style.opacity = '0';
-  });
-
-  function animateGlow() {
-    glowX += (mouseX - glowX) * 0.1;
-    glowY += (mouseY - glowY) * 0.1;
-    glow.style.left = glowX + 'px';
-    glow.style.top = glowY + 'px';
-    requestAnimationFrame(animateGlow);
-  }
-  animateGlow();
 });
 
 // Intersection Observer for scroll-triggered animations

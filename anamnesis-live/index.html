@@ -10,7 +10,8 @@
 <meta property="og:url" content="https://davidjwoodbury.com/anamnesis-live/">
 <link rel="canonical" href="https://davidjwoodbury.com/anamnesis-live/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="house.css?v=2">
+<link rel="icon" type="image/svg+xml" href="/assets/anamnesis/icon.svg">
+<link rel="apple-touch-icon" href="/assets/anamnesis/touch.png"><link rel="stylesheet" href="house.css?v=3">
 <link rel="preload" as="image" href="art/david.jpg">
 </head>
 <body>
@@ -37,9 +38,11 @@
 <div class="over">A theatrical experience by David J Woodbury</div>
 <h1>ANAMNESIS</h1>
 <h2><i></i>The Live Transmission<i></i></h2>
-<div class="data">Four acts <b>·</b> 25 fragments <b>·</b> 1 encore <b>·</b> 2h 14m</div>
-<div class="actions"><button class="primary" id="enter"><svg><use href="#play"/></svg>Begin transmission</button>
+<div class="data" id="overview">Four acts <b>·</b> 25 fragments <b>·</b> 1 encore <b>·</b> 2h 14m</div>
+<div id="selection" hidden><div id="selectionMeta"></div><h3 id="selectionTitle"></h3></div>
+<div class="actions"><button class="primary" id="enter"><svg><use href="#play"/></svg><span id="enterLabel">Begin transmission</span></button>
 <button data-order><svg><use href="#list"/></svg>Running order</button></div>
+<button id="beginning" hidden><svg aria-hidden="true"><use href="#next"/></svg>Start from the beginning</button>
 </div>
 <footer><span>Contains moving light, static and unsettling imagery. <a href="../" style="color:inherit">davidjwoodbury.com</a></span><span class="z">Case 01 &nbsp; / &nbsp; The Mirror File</span></footer>
 </section>
@@ -90,6 +93,6 @@
 <div id="loadError" role="alert" hidden>The show could not load. <a href="">Reload the show</a> or <a href="/#watch">watch the preview</a>.</div>
 </main>
 <script src="book.js"></script><script async src="audio/levels.js"></script><script src="art/world.js?v=2"></script>
-<script src="light.js?v=2"></script><script src="projection.js?v=2"></script><script src="archive.js?v=2"></script><script src="run.js?v=2"></script>
+<script src="light.js?v=2"></script><script src="projection.js?v=2"></script><script src="archive.js?v=2"></script><script src="run.js?v=3"></script>
 <script>if(!document.getElementById('enter').onclick || !window.PLATES)document.getElementById('loadError').hidden=false</script>
 </body></html>
