@@ -97,7 +97,8 @@
   }
 
   // Only one source plays at a time. No media starts on arrival.
-  const media = [room, video, tape];
+  const film = $('#short');
+  const media = [room, video, tape, film];
   const silenceOthers = active => media.forEach(item => {
     if (item !== active) item.pause();
   });
@@ -146,12 +147,86 @@
     };
   }
 
-  function openBooking() {
-    if (location.hash === '#touring') $('#touring').open = true;
+  // The five excerpts share one player. No excerpt is fetched until chosen.
+  const cinema = $('#file-player');
+  if (cinema.showModal) {
+    const files = Array.from(document.querySelectorAll('.file'));
+    const panels = Array.from(cinema.querySelectorAll('.context'));
+    const [back, next] = cinema.querySelectorAll('.film-nav button');
+    let active = 0;
+    function screen(index) {
+      active = (index + files.length) % files.length;
+      const title = panels[active].querySelector('h2').textContent;
+      panels.forEach((panel,i) => { panel.hidden = i !== active; });
+      if (!cinema.open) cinema.showModal();
+      film.setAttribute('aria-label', title + ' • Captioned short film');
+      cinema.setAttribute('aria-label', title + ' • The Witness Files');
+      silenceOthers(film);
+      film.src = files[active].href;
+      film.play().catch(() => {}); // Playback remains available through native controls.
+    }
+    for (const trigger of document.querySelectorAll('[data-file]')) {
+      trigger.setAttribute('aria-haspopup','dialog');
+      trigger.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        screen(Number(trigger.dataset.file)-1);
+      };
+    }
+    back.onclick = () => screen(active-1);
+    next.onclick = () => screen(active+1);
+    cinema.querySelector('.close-file').onclick = () => cinema.close();
+    cinema.onclick = event => {
+      if (event.target === cinema || event.target.closest('a')) cinema.close();
+    };
+    cinema.onclose = () => {
+      if (cinema.open) return;
+      film.pause();
+      film.removeAttribute('src');
+      film.load();
+    };
   }
-  window.addEventListener('hashchange', openBooking);
-  document.querySelector('a[href="#touring"]').onclick = () => { $('#touring').open = true; };
-  openBooking();
+
+  // Native disclosures work without script. Direct links reveal the correct topic.
+  const sets = Array.from(document.querySelectorAll('.qa-set'));
+  const topics = Array.from(document.querySelectorAll('.topics button'));
+  const guide = $('#faq');
+  function selectTopic(i) {
+    sets.forEach((set,j) => { set.hidden = i !== j; });
+    topics.forEach((btn,j) => btn.setAttribute('aria-pressed',String(i === j)));
+    const img = guide.querySelector('img');
+    const path = 'anamnesis-live/art/' + sets[i].dataset.art + '.jpg';
+    if (img.getAttribute('src') !== path) img.src = path;
+  }
+  topics.forEach((button,i) => {
+    button.onclick = () => {
+      selectTopic(i);
+      if (location.hash.startsWith('#q-')) history.replaceState(history.state, '', '#faq');
+    };
+  });
+  selectTopic(0);
+  $('.topics').hidden = false;
+  function openDetail(hash, scroll) {
+    if (hash === '#touring') $('#touring').open = true;
+    if (!hash.startsWith('#q-')) return;
+    const answer = document.getElementById(hash.slice(1));
+    if (!answer?.matches('.answer')) return;
+    const set = answer.parentElement;
+    selectTopic(sets.indexOf(set));
+    set.querySelectorAll('.answer').forEach(row => { row.open = row === answer; });
+    if (scroll) {
+      const destination = answer === set.firstElementChild ? guide : answer;
+      destination.scrollIntoView({block:'start'});
+      answer.querySelector('summary').focus({preventScroll:true});
+    }
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)
+      openDetail(link.hash, link.hash === location.hash);
+  });
+  window.addEventListener('hashchange', () => openDetail(location.hash,true));
+  openDetail(location.hash,false);
 
   // Use the show's own running order for the player, scene targets and times.
   if (!Array.isArray(window.BOOK)) return;
@@ -168,6 +243,7 @@
   const play = $('#play');
   const scrub = $('#scrub');
   const list = $('.tapes');
+  const clue = $('#email-clue');
   const status = $('#deck-status');
   const svg = $('.wave svg');
   const rows = [];
@@ -175,6 +251,7 @@
   let peaks = {};
   let filter = 'All';
   let copyTimer;
+  let lastClue = '';
 
   function insertIcon(button) {
     const icon = play.querySelector('svg').cloneNode(true);
@@ -193,8 +270,25 @@
     });
   }
 
+  function recordingURL(index, second=0) {
+    const tag = '#fragment-' + keyOf(songs[index]);
+    return new URL('/' + tag + (second > 0 ? '-t' + second : ''),location.origin).href;
+  }
+  function addressClue(seconds) {
+    const second = Math.floor(seconds);
+    const url = recordingURL(selected,second);
+    if (lastClue === url) return;
+    lastClue = url;
+    const song = songs[selected];
+    const key = song.key === 'E' ? 'Encore' : 'Fragment ' + song.key;
+    const title = key + ' • ' + song.title + ' at ' + format(second);
+    const body = title + '\r\n' + url + '\r\n\r\nHere’s what I heard…\r\n';
+    clue.href = 'mailto:woa@4ourmedia.com?subject=' + encodeURIComponent('ANAMNESIS • ' + title) + '&body=' + encodeURIComponent(body);
+  }
+  clue.onclick = () => { tape.pause(); addressClue(tape.currentTime); };
   function progress() {
     const seconds = tape.currentTime || 0;
+    addressClue(seconds);
     const length = Number.isFinite(tape.duration) && tape.duration > 0 ? tape.duration : songs[selected].dur;
     scrub.max = length;
     scrub.value = seconds;
@@ -241,7 +335,8 @@
   function choose(index, autoplay = false) {
     const song = songs[index];
     if (index !== selected) {
-      if (selected >= 0 && location.hash.startsWith('#fragment-')) {
+      if (selected >= 0 && location.hash.startsWith('#fragment-') &&
+          !location.hash.startsWith('#fragment-' + keyOf(song) + '-t')) {
         history.replaceState(history.state, '', '#fragment-' + keyOf(song));
       }
       clearTimeout(copyTimer);
@@ -315,7 +410,7 @@
 
   $('#copy-song').onclick = async () => {
     const index = selected;
-    const url = new URL('/#fragment-' + keyOf(songs[index]), location.origin).href;
+    const url = recordingURL(index);
     try {
       await navigator.clipboard.writeText(url);
       if (index !== selected) return;
@@ -329,9 +424,17 @@
 
   // A Witness card or a cast note selects a recording without auto-playing it.
   function fromHash(hash) {
-    const index = songs.findIndex(song => hash === '#fragment-' + keyOf(song));
+    const parts = hash.match(/^#fragment-(\d\d|whiteout)(?:-t(\d{1,4}))?$/);
+    if (!parts) return;
+    const index = songs.findIndex(song => parts[1] === keyOf(song));
     if (index < 0) return;
     choose(index);
+    if (parts[2]) {
+      tape.pause();
+      tape.preload = 'metadata';
+      tape.currentTime = Math.min(Number(parts[2]),Math.floor(songs[index].dur));
+      progress();
+    }
     const distance = play.getBoundingClientRect().bottom - $('#music').getBoundingClientRect().top;
     const head = $('header').offsetHeight;
     if (distance + head + 22 > window.innerHeight) {

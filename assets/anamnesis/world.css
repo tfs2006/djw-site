@@ -5,7 +5,11 @@
   font-display: swap;
 }
 
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth; color-scheme:dark }
 body.home-page {
+  margin:0;
+  line-height:1.65;
   --ink: #080b0e;
   --ivory: #f5eede;
   --gold: #e2c38e;
@@ -14,18 +18,13 @@ body.home-page {
   --display: 'Cinzel', 'Times New Roman', serif;
   --width: min(88vw, 1400px);
   --head: 78px;
-  --bg-primary: var(--ink);
-  --bg-secondary: #111519;
-  --accent-primary: var(--gold);
-  --text-primary: var(--ivory);
-  --text-secondary: #c9c6c0;
-  --text-muted: #abaab1;
   background: var(--ink);
   color: var(--ivory);
   font-family: 'DM Sans', Arial, sans-serif;
 }
-.home-page::before,.home-page::after,.home-page [hidden] { display:none!important }
-.home-page main { max-width:none; padding:0; width:var(--width) }
+.home-page [hidden] { display:none!important }
+.home-page main { margin:auto; width:var(--width) }
+.home-page :is(a,button,summary,input) { touch-action:manipulation }
 .home-page main [id],#anamnesis { scroll-margin-top:calc(var(--head) + 10px) }
 .home-page :focus-visible { outline:2px solid var(--gold); outline-offset:4px }
 .home-page button:focus:not(:focus-visible) { outline:none }
@@ -38,22 +37,23 @@ body.home-page {
 :where(.world-section,.anam-hero,.world-nav) a { color:inherit; text-decoration:none }
 :where(.world-section,.anam-hero,.world-nav) :is(a,button) { transition:color .2s,border-color .2s,background-color .2s }
 .world-wrap,.home-page main .world-section { width:100%; max-width:var(--width); margin:auto }
-.home-page main .world-section { padding:clamp(52px,5vw,84px) 0; border-color:var(--rule) }
+.home-page main .world-section { padding:clamp(52px,5vw,84px) 0; border-bottom:1px solid var(--rule) }
 .tiny,.medium,.streaming>span,.screening-bar,.destination,.menu-panel strong {
   color:var(--gold); font:600 11px/1.5 'DM Sans',Arial,sans-serif;
   letter-spacing:.19em; text-transform:uppercase; margin:0
 }
 
 /* Box office */
-.home-page > header { background:#070a0df5!important; border-bottom:1px solid #dabc832e }
+.home-page > header { position:sticky; top:0; z-index:100; background:#070a0df5; border-bottom:1px solid #dabc832e }
 .home-page header>nav.world-nav {
+  position:relative;
   display:flex; align-items:center; flex-flow:row nowrap; justify-content:space-between;
   gap:1rem; width:min(91vw,1510px); max-width:none; height:var(--head); min-height:0;
   padding:0!important; border:none; margin:auto; color:var(--ivory)
 }
-.djw-name,.world-links,.world-tools,.world-links a,.sound,.world-menu summary,.meter { display:flex; align-items:center }
-.djw-name { gap:12px; font:500 clamp(16px,1.3vw,23px)/1.2 var(--display); letter-spacing:.06em; white-space:nowrap }
-.djw-name img { width:45px; height:auto }
+.wordmark,.world-links,.world-tools,.world-links a,.sound,.world-menu summary,.meter { display:flex; align-items:center }
+.wordmark { gap:12px; font:500 clamp(17px,1.35vw,23px)/1.2 var(--display); letter-spacing:.11em; white-space:nowrap }
+.wordmark img { width:45px; height:auto }
 .world-links { gap:clamp(16px,1.9vw,37px) }
 .world-links a,.sound { min-height:44px; font-size:12px; letter-spacing:.12em; font-weight:500; text-transform:uppercase; color:#e0dfdc; gap:6px }
 .world-links .icon,.menu-panel .icon { width:13px; height:13px; color:var(--gold) }
@@ -265,7 +265,7 @@ body:has(#screening[open]) { overflow:hidden }
 #screening p { margin:10px 16px }
 .stage-layout h2 { font-size:clamp(24px,2.3vw,40px) }
 .world-section p:not(.tiny,.fine,.anam-note) { color:#d0d1d3; max-width:75ch }
-.stage-layout .gilt { margin-top:26px }
+.stage-layout .hero-actions { margin-top:26px; gap:12px; justify-content:flex-start }
 .fold { border-block-start:1px solid var(--rule) }
 .fold:first-of-type { margin-top:40px }
 .fold summary { color:var(--ivory); cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px 0; font:500 18px/1.5 var(--display); list-style:none }
@@ -289,7 +289,7 @@ body:has(#screening[open]) { overflow:hidden }
   .world-links { gap:18px }
   .world-links a { font-size:11px; letter-spacing:.07em }
   .sound { min-width:auto }
-  .djw-name { font-size:15px; gap:8px }
+  .wordmark { font-size:15px; gap:8px }
   .hero-inner { padding:62px 0; min-height:505px }
   .premise { font-size:16px }
   .gilt { min-height:50px; padding:0 18px; font-size:14px }
@@ -339,8 +339,8 @@ body:has(#screening[open]) { overflow:hidden }
 }
 @media(max-width:740px) {
   body.home-page { --head:62px }
-  .djw-name { font-size:clamp(12px,3.35vw,16px); gap:6px; letter-spacing:.04em }
-  .djw-name img { width:36px }
+  .wordmark { font-size:clamp(13px,3.65vw,16px); gap:6px; letter-spacing:.06em }
+  .wordmark img { width:36px }
   .world-tools { gap:9px }
   .sound { padding:0 5px; min-width:44px; justify-content:center }
   .sound-label,.world-menu summary::before { display:none }
@@ -432,5 +432,5 @@ body:has(#screening[open]) { overflow:hidden }
   html { scroll-behavior:auto }
   body.home-page *,body.home-page *::before,body.home-page *::after { animation:none!important; transition:none!important }
   .motes { display:none }
-  .home-page .card { opacity:1; transform:none }
+
 }

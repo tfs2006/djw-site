@@ -1,31 +1,20 @@
-# davidjwoodbury.com (GitHub Pages)
+# The World of ANAMNESIS
 
-Static site for **David J Woodbury** with affiliate links preserved and a simple mailto contact button.
+David J Woodbury’s interactive horror project at [davidjwoodbury.com](https://davidjwoodbury.com/). GitHub Pages serves the repository root on `main`. Keep `CNAME` and `.nojekyll` in place. There is no build step.
 
-## Quick start
+## Local preview
 
-1. Create a repository named `davidjwoodbury.github.io` on GitHub.
-2. Add these files to the repo (root). Commit to the `main` branch.
-3. In **Settings → Pages**, choose **Deploy from branch** (main / root).
+Run `python -m http.server 8000 --bind 127.0.0.1` in the repository root and visit [the homepage](http://127.0.0.1:8000/). Use a range-capable HTTP server to test seeking in the audio and video files.
 
-## Custom domain
+## Entrances
 
-Add a file named **CNAME** with exactly:
-
-```
-davidjwoodbury.com
-```
-
-Then configure DNS (GitHub Pages IPs for apex + CNAME for www).
+- `/#files` opens the five Witness Files. The captioned excerpts and posters live under `assets/anamnesis/files/`.
+- `/#faq` leads to the Q&A. A question has a stable link such as `/#q-time`. Keep the FAQPage JSON in `index.html` in sync with the visible answers.
+- `/#music` opens the Fragment Archive. `/#fragment-19-t62` cues Fragment 19 at 1:02. The clue link opens a draft in the visitor’s email app.
+- `/anamnesis-live/` opens the four-act show. `?scene=19` includes the Handler’s introduction and `?fragment=19` goes straight to the song. Use `whiteout` for the encore.
+- `/fragment-whiteout.html` and `/fragment-whiteout-game/` open the animated comic and the game.
+- `/witness-collection/` pairs films with the shop listings. Keep item links and prices aligned with the store.
 
 ## Contact
 
-The Contact section uses a `mailto:` button to open the visitor's email client to **[email protected]** with a preset subject. No backend is required.
-
-## SEO
-
-- Titles & meta description included.
-- Open Graph + Twitter cards use `assets/share-1200x630.png` (replace with your image).
-- JSON‑LD `Person` schema is included.
-- `robots.txt` and `sitemap.xml` are present.
-- External affiliate links use `rel="nofollow sponsored"`.
+Send lore questions and theories to woa@4ourmedia.com. Booking and press go to david@4ourmedia.com.

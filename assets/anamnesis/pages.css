@@ -1,0 +1,113 @@
+@font-face {
+  font-family: Cinzel;
+  src: url(cinzel.woff2) format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #080b0e;
+  --gold: #e2c38e;
+  --ivory: #f5eede;
+  --rule: #dec59d38;
+  --display: Cinzel, Georgia, serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: #cfccc5;
+  font: 1rem/1.72 "DM Sans", Arial, sans-serif;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: var(--gold); text-underline-offset: .25em; overflow-wrap: anywhere }
+a:hover { color: #fff }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px }
+header, footer, article, .signal { width: min(88%, 1240px); margin-inline: auto }
+header, footer, nav, nav a, .brand, .enter {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 3vw, 2rem);
+}
+header, footer {
+  justify-content: space-between;
+  font-size: .86rem;
+  min-height: 80px;
+  padding-block: .65rem;
+}
+header { border-bottom: 1px solid var(--rule) }
+footer { border-top: 1px solid var(--rule); color: #bdb9b2; flex-wrap: wrap; gap: 0 1rem }
+nav a, .brand { color: var(--ivory); text-decoration: none; min-height: 44px }
+nav a:hover, nav a[aria-current], .brand:hover { color: var(--gold) }
+.brand { font: 500 clamp(1rem, 2vw, 1.4rem)/1 var(--display); letter-spacing: .08em; gap: .65rem }
+main { flex: 1 }
+.masthead {
+  margin: auto;
+  width: min(100%, 1440px);
+  padding: clamp(4rem, 7vw, 7rem) 6% clamp(3.5rem, 6vw, 6rem) min(330px, max(6%, (100% - 780px) / 2));
+  background:
+    linear-gradient(to top, var(--ink), transparent 40%),
+    linear-gradient(90deg, var(--ink) 4%, #080b0eda 43%, #080b0e99 63%, #080b0e40 75%, var(--ink)),
+    url(house.jpg) 80% 29% / cover;
+  font-size: .9rem;
+}
+p { margin: 0 }
+p + p { margin-top: .8em }
+h1, h2 { color: var(--ivory); font-family: var(--display); font-weight: 500; line-height: 1.2 }
+h1 { font-size: clamp(1.75rem, 4.7vw, 4.25rem); margin: .25em 0 }
+h2 { font-size: clamp(1.25rem, 2.6vw, 1.6rem); margin: 0 0 .6em }
+.label { color: var(--gold); font-size: .69rem; font-weight: bold; text-transform: uppercase; letter-spacing: .19em }
+article { max-width: 780px; padding-bottom: 3.25rem }
+section { padding-block: 2rem }
+section + section { border-top: 1px solid var(--rule) }
+.lost main {
+  display: grid;
+  align-items: center;
+  width: min(100%, 1440px);
+  margin: auto;
+  padding-block: 5rem;
+  background:
+    linear-gradient(0deg, var(--ink) 3%, transparent 34% 84%, var(--ink)) center / 100% min(38.2vw, 550px, 100%) no-repeat,
+    linear-gradient(90deg, var(--ink) 39%, transparent 65% 81%, var(--ink)),
+    url(eye.jpg) 100% 50% / 58% auto no-repeat;
+}
+.signal > p:not(.label) { max-width: 21em; font-size: clamp(1.1rem, 2vw, 1.3rem) }
+.signal nav { gap: .25rem 1.3rem; flex-wrap: wrap; font-size: .88rem }
+.signal nav a { text-decoration: underline; text-decoration-color: #e2c38e99 }
+.enter {
+  background: var(--gold);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  margin: 1.8rem 0 .9rem;
+  padding: .7rem 1.2rem;
+  width: fit-content;
+  gap: 1.6rem;
+}
+.enter span { font-size: 1.3em; line-height: 1 }
+.enter:hover { color: var(--ink); background: var(--ivory) }
+@media (max-width: 800px) {
+  .masthead { background-image: linear-gradient(to top, var(--ink), transparent 60%),linear-gradient(90deg, var(--ink), #080b0e70),url(house.jpg) }
+  .lost main {
+    padding-block: clamp(160px, 47vw, 310px) 2.5rem;
+    background:
+      linear-gradient(0deg, var(--ink) calc(100% - min(55vw, 360px)), transparent calc(100% - min(27vw, 170px)), var(--ink)),
+      linear-gradient(90deg, var(--ink), transparent 20% 73%, var(--ink)),
+      url(eye.jpg) 50% 0 / min(100%, 640px) auto no-repeat;
+  }
+}
+@media (max-width: 520px) {
+  header { min-height: 64px; padding-block: .5rem; font-size: .8rem; gap: .5rem }
+  .brand { gap: .45rem; letter-spacing: .04em }
+  .brand img { width: 32px; height: 32px }
+  footer { flex-direction: column; padding-top: 1.3rem }
+  .signal nav { gap: 0 1rem }
+  .signal h1 { font-size: clamp(1.7rem, 8vw, 2.4rem) }
+}
+@media (max-width: 365px) {
+  header nav a[href="/"] { display: none }
+}

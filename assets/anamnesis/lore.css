@@ -1,0 +1,195 @@
+/* First visit */
+.quick-qa { display:none }
+.world-links a { white-space:nowrap }
+.home-page .intro { text-align:center; margin:-.8em auto 1.9em; text-wrap:balance; font-size:clamp(15px,1.15vw,18px) }
+.intro a,.trail,.ask,.follow,.film-nav a,#about a,footer a { color:var(--gold); text-underline-offset:.28em }
+.intro a,.trail,.ask,.follow { display:inline-flex; gap:8px; align-items:center; line-height:1.4; font-weight:600; font-size:15px }
+.intro a { margin-left:.4em; white-space:nowrap }
+.intro .icon,.trail .icon,.ask .icon,.follow .icon:last-of-type { width:17px; height:17px; flex:none }
+.intro a:hover,.trail:hover,.ask:hover,.follow:hover,.film-nav a:hover,#about a:hover,footer a:hover { color:#fff1d6; text-decoration:underline }
+.home-page .hero-copy .gilt.outline .icon { width:23px; height:23px }
+.home-page .hero-copy .gilt { font-size:clamp(14px,1.05vw,17px) }
+#world .ticket-strip { border-block:1px solid var(--rule) }
+
+/* Five excerpts */
+.files-head,.files-list,.file-frame>span,.file-name,.film-nav,footer,footer nav { display:flex; align-items:center }
+.files-head { justify-content:space-between; gap:12px }
+.follow,.trail,.ask { min-height:44px }
+.follow { color:var(--ivory); gap:10px }
+.follow .icon:last-of-type { color:var(--gold) }
+.files-lead { margin:10px 0 26px }
+.files-list { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,1.32vw,22px); align-items:start }
+.file-frame { display:block; position:relative; overflow:hidden; border-radius:3px; border:1px solid var(--rule); transition:border-color .2s }
+.file-frame>span { position:absolute; left:10px; bottom:10px; color:#ffefd5; font:12px/1.2 Consolas,monospace; gap:6px; padding:7px 10px; background:#030608dd; border-radius:24px }
+.file-frame .icon { width:13px; height:13px; color:var(--gold) }
+.file-frame img { display:block; width:100%; height:auto; transition:transform .6s }
+.file-name { flex-direction:column; align-items:flex-start; text-wrap:balance; gap:6px; padding-top:14px; font:500 clamp(16px,1.3vw,22px)/1.3 var(--display) }
+.file-name small { font:600 10px/1.3 'DM Sans',Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--gold) }
+.file:hover { color:var(--gold) }
+.file:hover img { transform:scale(1.045) }
+.file:hover .file-frame { border-color:var(--gold) }
+body:has(#file-player[open]) { overflow:hidden }
+#file-player {
+  --h:min(84dvh,760px,calc(155vw - 590px));
+  width:fit-content; max-width:95vw; max-height:96dvh; padding:0; overscroll-behavior:contain;
+  background:linear-gradient(135deg,#1b2125,#0b0d10 68%); color:var(--ivory); border:1px solid var(--rule); border-radius:4px
+}
+#file-player::backdrop { background:#020608ed; backdrop-filter:blur(7px) }
+#file-player button { padding:0; color:var(--ivory); cursor:pointer }
+#file-player button:hover { color:var(--gold) }
+#file-player a { text-decoration:none }
+#file-player .trail:hover,#file-player .film-nav a:hover { text-decoration:underline }
+.film-layout { display:flex }
+#short { display:block; flex-shrink:0; height:var(--h); width:calc(var(--h)*.5625); background:#000; object-fit:contain }
+.film-info { width:clamp(334px,30vw,425px); position:relative; padding:70px clamp(24px,3vw,45px) 26px; display:flex; flex-direction:column; justify-content:center }
+.close-file { position:absolute; top:14px; right:14px }
+.context h2 { font:500 clamp(26px,2.35vw,38px)/1.2 var(--display); margin:13px 0 }
+.context p { color:#cecfd1; font-size:16px; text-wrap:pretty }
+.context .gilt { margin-top:28px; font-size:15px; padding-inline:18px }
+.context .trail { margin-top:9px; font-size:14px }
+.film-nav { gap:18px; margin-top:auto; padding-top:20px; justify-content:space-between; font-size:15px }
+.film-info>div:first-of-type { margin-top:auto }
+
+/* Questions that open into the archive */
+#faq { display:grid; grid-template-columns:36% minmax(0,1fr); gap:6.5%; align-items:start }
+.qa-title { position:sticky; top:calc(var(--head) + 40px) }
+.question-photo { margin-top:28px; position:relative; border:1px solid var(--rule); overflow:hidden; aspect-ratio:1.32; background:#0a0d0f }
+.question-photo img { width:100%; height:100%; display:block; object-fit:cover }
+.question-photo::after { content:""; position:absolute; inset:8px; border:1px solid #e2c38e40; pointer-events:none }
+.topics { display:flex; gap:clamp(14px,1.95vw,35px); border-bottom:1px solid var(--rule) }
+.topics button { color:#c3c4c5; font-weight:500; font-size:clamp(14px,1.13vw,17px); min-height:48px; border-bottom:2px solid transparent; padding:2px 0 9px }
+.topics button[aria-pressed=true],.topics button:hover { color:var(--gold); border-color:var(--gold) }
+.answer { border-bottom:1px solid var(--rule) }
+.answer summary {
+  list-style:none; display:flex; justify-content:space-between; gap:20px; align-items:center; cursor:pointer;
+  padding:21px 0; font:500 clamp(17px,1.25vw,20px)/1.38 'DM Sans',Arial,sans-serif; color:#f0ece2
+}
+.answer summary::-webkit-details-marker { display:none }
+.answer summary::after { content:"+"; font:25px/1 Georgia,serif; color:var(--gold) }
+.answer[open] summary::after { content:"−" }
+.answer summary:hover,.answer[open] summary { color:var(--gold) }
+.answer p { margin:-4px 4% 4px 0; line-height:1.74; font-size:clamp(15px,1.1vw,17px); text-wrap:pretty }
+.answer .trail { margin-bottom:14px; color:var(--gold); font-weight:600; font-size:15px }
+.answer .trail:hover { color:white }
+.ask { color:#c9c9cb; font-weight:400; margin-top:14px; font-size:14px }
+.ask .icon { color:var(--gold) }
+
+/* Creator credit, correspondence and colophon */
+#collection .collection-feature { margin:0 }
+#about,#contact { display:grid; align-items:center }
+#about { grid-template-columns:clamp(156px,16vw,236px) 1fr; gap:clamp(24px,4vw,78px); justify-content:center }
+.creator { width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 42%; border:1px solid var(--rule); border-radius:50% }
+#about h2 { font-size:clamp(22px,2.1vw,33px); margin:0 0 .4em }
+#about p { font-size:clamp(15px,1.08vw,17px); margin:.6em 0; text-wrap:pretty }
+#about a { text-decoration:underline }
+#contact { grid-template-columns:1.08fr 1fr; gap:7% }
+#contact div>p:not(.tiny) { max-width:51ch; margin:12px 0; text-wrap:pretty }
+#contact p a { color:var(--gold); text-decoration:underline; text-underline-offset:4px }
+#email-clue {
+  display:flex; align-items:center; gap:7px; min-height:44px; position:absolute; top:13px; left:15px; padding:0 13px;
+  font-size:13px; background:#080b0ebf; border:1px solid var(--rule); border-radius:3px
+}
+#email-clue:hover { color:var(--gold); border-color:var(--gold) }
+.addresses a { border-block-start:1px solid var(--rule); display:flex; flex-wrap:wrap; align-items:center; column-gap:14px; padding-block:18px; color:var(--ivory); font-size:clamp(19px,1.55vw,26px) }
+.addresses a:last-child { border-bottom:1px solid var(--rule) }
+.addresses a:hover { color:var(--gold) }
+.addresses .icon { width:22px; color:var(--gold) }
+.addresses .tiny { width:100%; font-size:10px; margin-bottom:5px }
+footer { width:var(--width); margin:auto; padding:28px 0; gap:24px; color:#c4c5c7 }
+footer a { color:inherit; text-decoration:none }
+footer .wordmark { color:var(--ivory); font-size:15px }
+footer nav { margin-left:auto; flex-wrap:wrap; gap:clamp(12px,2vw,28px); font-size:14px }
+footer nav a { padding:10px 0 }
+
+@media(max-width:1240px) {
+  .world-links { gap:1.4vw }
+  .world-links a { font-size:11px; letter-spacing:.065em }
+  .world-tools { gap:14px }
+}
+@media(max-width:1100px) {
+  .world-links a[href="#world"] { display:none }
+  .file-name { font-size:16px }
+  .file-frame>span { bottom:6px; left:6px; font-size:11px; padding:6px 9px }
+  #faq { gap:4%; grid-template-columns:35% minmax(0,1fr) }
+  .qa-title h2 { font-size:clamp(21px,2.6vw,27px) }
+}
+@media(max-width:940px) {
+  .quick-qa { display:inline-flex; align-items:center; min-height:44px; min-width:44px; justify-content:center; font-size:13px; color:var(--gold); font-weight:600 }
+  .file-name { font-size:14px }
+  .addresses a { font-size:18px }
+  footer { gap:14px }
+  footer nav { gap:13px }
+}
+@media(min-width:741px) and (max-height:550px) {
+  .film-info { padding:18px; padding-top:24px }
+  .context p { display:none }
+  .context h2 { font-size:22px; margin:8px 0 0; padding-right:30px }
+  .context .gilt { margin-top:12px; min-height:44px }
+  .film-nav { padding-top:8px }
+  .close-file { right:5px; top:5px }
+}
+@media(max-width:740px) {
+  .world-tools { gap:7px }
+  .home-page .hero-copy .gilt { font-size:clamp(12px,3.36vw,15px) }
+  .hero-copy .gilt span { font-size:11px; padding-left:7px }
+  .home-page .hero-copy .gilt.outline .icon { width:20px; height:20px }
+  .home-page .intro { font-size:15px; max-width:420px; margin:-7px auto 19px }
+  .intro a { margin:0; min-height:36px; font-size:14px }
+  .files-head { flex-direction:column; gap:4px; align-items:start }
+  #files { position:relative; padding-bottom:91px }
+  #files .follow { position:absolute; bottom:25px }
+  .files-lead { font-size:15px; margin:12px 0 20px; text-wrap:pretty }
+  .files-list { grid-template-columns:1fr; gap:10px }
+  .file { display:flex; align-items:center; gap:5%; padding-bottom:10px; border-bottom:1px solid #dec59d20 }
+  .file-frame { width:32%; max-width:155px; flex:none }
+  .file-frame img { aspect-ratio:1.58; object-fit:cover }
+  .file-frame>span { font-size:10px; padding:3px 5px; left:4px; bottom:4px; gap:3px }
+  .file-frame .icon { width:10px; height:10px }
+  .file-name { font-size:clamp(16px,4.35vw,21px); padding:0; gap:4px }
+  .file-name small { font-size:9px }
+  #file-player { width:min(96vw,440px); max-width:none; background:#0b0e12 }
+  .film-layout { display:block; position:relative }
+  .film-info { width:100%; position:static; padding:12px 16px 10px }
+  #short { margin:0 auto; width:100%; height:min(calc(96dvh - 198px),167vw); min-height:218px }
+  .close-file { top:7px; right:7px; background:#07090be6; z-index:1 }
+  .context p,.context .tiny { display:none }
+  .context h2 { font-size:19px; margin:2px 0 10px }
+  .context .gilt { width:100%; margin:0; min-height:44px; font-size:14px }
+  .context .trail { display:flex; margin:0; font-size:13px; justify-content:center; text-align:center }
+  .film-nav { padding:0; font-size:14px }
+  #faq { display:block }
+  .qa-title { position:static }
+  .qa-title h2 { font-size:clamp(24px,6vw,31px) }
+  .question-photo { display:none }
+  .topics { margin-top:17px; justify-content:space-between; gap:5px }
+  .topics button { font-size:clamp(12px,3.55vw,16px); min-height:44px; padding-bottom:6px }
+  .answer summary { font-size:16px; padding:18px 0 }
+  .answer .trail { font-size:14px }
+  .answer p { margin-right:0; line-height:1.65 }
+  .ask { font-size:13px }
+  #about,#contact { display:block }
+  #about h2 { font-size:clamp(20px,5.35vw,26px) }
+  .creator { width:78px; float:right; margin:0 0 12px 17px }
+  #contact .addresses { margin-top:20px }
+  .addresses a { font-size:18px }
+  .addresses .tiny { font-size:9px }
+  footer { flex-direction:column; justify-content:center; gap:6px; padding:24px 0 }
+  footer nav { gap:clamp(10px,3vw,22px); justify-content:center; margin:0; font-size:13px }
+}
+@media(max-width:355px) {
+  .home-page .hero-copy .gilt { font-size:14px }
+  .world-tools { gap:1px }
+  .world-nav .wordmark img { width:30px }
+  .topics button { font-size:11.5px }
+  .world-section .engraved { gap:9px; font-size:16px }
+}
+@media(max-width:740px) and (orientation:landscape) {
+  #file-player { width:95vw }
+  .film-layout { display:flex }
+  #short { height:92dvh; width:51.75dvh; min-height:0 }
+  .film-info { padding:8px 16px }
+  .context h2 { padding-right:30px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .file:hover img { transform:none }
+}

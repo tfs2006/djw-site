@@ -4,8 +4,11 @@ const view=$('picture'),scene=new Projection(view),fileWall=new Drawers()
 let wing=null
 const deck=new Audio(),warmup=new Audio(),connected=location.origin==='http://127.0.0.1:3333',fullLength=8040
 const states={intro:'Testimony',outro:'Transition',hold:'Interval',song:'Recording'}
-const fragment=new URLSearchParams(location.search).get('fragment')?.toLowerCase()
-const admission=Math.max(0,BOOK.findIndex(o=>o.phase==='song'&&(o.key==='E'?'whiteout':o.key)===fragment))
+// A scene starts with the Handler's testimony. Existing song links skip it.
+const params=new URLSearchParams(location.search)
+const cuePhase=params.has('scene')?'intro':'song'
+const fragment=(params.get('scene')??params.get('fragment'))?.toLowerCase()
+const admission=Math.max(0,BOOK.findIndex(o=>o.phase===cuePhase&&(o.key==='E'?'whiteout':o.key)===fragment))
 let idx=admission,started=false,playing=false,pausedAtGate=false,output=null,srcReady=false,scanning=false,runId=0,first=true,lastFrame=0,lastHud=0,lastTouch=0,tipTimer=0,lastFlag='',busy=false
 let camera=null,delay=[],capTimer=0,standby=false
 let continuous=true
@@ -30,7 +33,7 @@ if(admission){
  const part=song.key==='E'?act:act+' / Fragment '+song.key
  $('overview').hidden=true
  $('selection').hidden=$('beginning').hidden=false
- $('selectionMeta').textContent=part+'  ·  '+stamp(song.dur).slice(3)
+ $('selectionMeta').textContent=part+'  ·  '+(song.phase==='intro'?'Full scene':stamp(song.dur).slice(3))
  $('selectionTitle').textContent=song.title
  document.querySelector('#entry .z').textContent=act+' / '+acts[song.act]
  $('enter').setAttribute('aria-describedby','selectionMeta selectionTitle')
@@ -187,7 +190,7 @@ for(let id of ['separate','waitEncore','manual'])$(id).onchange=()=>{
  if(started&&continuous!==straight())go(idx,at(),playing,pausedAtGate)
 }
 function updateEntryLabel(){
- if(admission)$('enterLabel').textContent=(needsGo(admission,true)?'Cue ':'Play ')+(BOOK[admission].key==='E'?'encore':'fragment')
+ if(admission)$('enterLabel').textContent=(needsGo(admission,true)?'Cue ':'Play ')+(cuePhase==='intro'?'scene':BOOK[admission].key==='E'?'encore':'fragment')
 }
 updateEntryLabel()
 deck.volume=.85
