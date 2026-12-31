@@ -1,0 +1,208 @@
+@font-face {
+  font-family: Cinzel;
+  src: url(/assets/anamnesis/cinzel.woff2) format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --ink: #080b0e;
+  --ivory: #f7eddd;
+  --gold: #e7c68e;
+  --pale: #c4c2bd;
+  --rule: #d5b17a40;
+  --serif: Cinzel, 'Times New Roman', serif;
+  background: var(--ink);
+  color: var(--ivory);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ol { margin: 0 }
+body:has(dialog[open]) { overflow: hidden }
+[hidden] { display: none !important }
+button, a { font: inherit; color: inherit; text-decoration: none; cursor: pointer }
+button { border: 0; background: none; padding: 0 }
+img { display: block; object-fit: cover }
+svg { width: 1.25em; height: 1.25em; stroke: currentColor; stroke-width: 1.65; fill: none; stroke-linecap: round; stroke-linejoin: round }
+:focus-visible, .view:focus-visible span { outline: 2px solid #f8cd7e; outline-offset: 4px }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(100%); overflow: hidden }
+.skip:focus { position: absolute; z-index: 2; background: var(--ink); padding: 14px }
+.wrap { width: min(88%, 1320px); margin-inline: auto }
+header { border-bottom: 1px solid var(--rule) }
+nav, .brand, .links, .shop-link, .actions, .button, .trailer, .eyeline, .heading, .filters, .filters button,
+h3 a, .listen a, footer, footer a, #extras a, .all, .reel li, .reel li a, .reel li button { display: flex; align-items: center }
+nav, .heading, h3 a { justify-content: space-between }
+nav { min-height: 76px }
+.brand { font: 500 clamp(16px, 1.35vw, 22px)/1.2 var(--serif); letter-spacing: .055em; gap: 12px }
+.links, .tiny, .eyeline, .type {
+  color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .19em; text-transform: uppercase;
+}
+.links { gap: clamp(22px,3vw,52px); color: #e6dfd5; letter-spacing: .14em; font-size: 12px }
+.links a { padding: 14px 0 }
+.shop-link { gap: 8px; color: var(--gold) }
+.links a:hover, footer a:hover, h3 a:hover, .trailer:hover { color: var(--gold) }
+
+/* The artwork and its three hit areas use the same coordinate space. */
+.hero { background: radial-gradient(ellipse at 40% 40%, #191a1b, transparent 65%); overflow: hidden; border-bottom: 1px solid var(--rule) }
+.hero .wrap { display: grid; grid-template-columns: 48% 52%; align-items: center; position: relative }
+.copy { z-index: 1; padding-block: clamp(50px,5vw,86px); pointer-events: none }
+.actions a { pointer-events: auto }
+.eyeline { gap: 18px; letter-spacing: .32em; font-size: 13px }
+.eyeline i { height: 1px; width: 48px; background: #caac7780; position: relative }
+.eyeline i::after { content: ''; position: absolute; top: -3px; left: 20px; width: 7px; height: 7px; transform: rotate(45deg); background: #b64432 }
+h1, h2, h3, .film strong { font-family: var(--serif); font-weight: 450; text-wrap: balance }
+h1 { font-size: clamp(44px,5.54vw,84px); line-height: 1.04; margin: 22px 0 18px; letter-spacing: -.025em }
+.intro { color: #d1ccc4; width: min(94%, 465px); font-size: clamp(16px,1.26vw,19px); line-height: 1.7; text-wrap: balance }
+.intro em { color: var(--ivory); font-style: normal }
+.actions { gap: clamp(18px,2vw,38px); margin-top: 32px }
+.button { width: fit-content; gap: 18px; min-height: 52px; padding: 0 23px; background: var(--gold); color: var(--ink); border-radius: 3px; font-size: 15px; font-weight: 650; justify-content: center }
+.button:hover { background: #f9deb0 }
+.trailer { gap: 11px; font-size: 15px; font-weight: 550; min-height: 44px }
+small, .film small, .reel li button { color: var(--gold); font: 13px/1.1 ui-monospace, Consolas, monospace; letter-spacing: .03em }
+.circle, .pins button::before, .view span, .close { display: grid; place-items: center; border-radius: 50%; border: 1px solid #d5b17a94; color: var(--gold); background: #080b0eb5 }
+.circle { width: 37px; height: 37px }
+.circle svg { width: 42%; margin-left: 2px }
+.look { position: relative; width: 116%; margin-left: -6% }
+.look>img { width: 100%; height: auto; mask-image: radial-gradient(ellipse 57% 64% at 52% 50%,black 60%,transparent 96%) }
+.pins button { position: absolute; width: 46px; height: 46px; transform: translate(-50%,-50%) }
+.pins [data-look=chair] { left: 18%; top: 45% }
+.pins [data-look=voice] { left: 55%; top: 77% }
+.pins [data-look=whiteout] { left: 76%; top: 64% }
+.pins button::before { content: '+'; width: 32px; height: 32px; margin: auto; color: white; font: 23px/1 Arial; border-color: var(--gold); box-shadow: 0 0 0 5px #e9cf9933,0 2px 12px #0009 }
+.pins span { position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%); padding: 6px 13px; font-size: 13px; background: #080b0ef2; white-space: nowrap; opacity: 0; pointer-events: none }
+.pins button:is(:hover,:focus-visible) span { opacity: 1 }
+.pins button:is(:hover,:focus-visible)::before, .view:hover span, .close:hover, .film:hover .circle, .trailer:hover .circle { background: var(--gold); color: var(--ink) }
+
+/* Linked catalog */
+.browse, .films { padding: clamp(44px,4.3vw,76px) 0 }
+.heading { margin-bottom: 28px; gap: 18px; flex-wrap: wrap }
+h2 { font-size: clamp(27px,2.6vw,42px); line-height: 1.18; letter-spacing: .01em }
+.filters { gap: 22px; font-size: 14px; color: var(--pale) }
+.filters button { gap: 6px; min-height: 44px; padding-inline: 3px; border-bottom: 1px solid transparent }
+.filters span { font-size: 11px; color: var(--gold) }
+.filters button[aria-pressed=true] { color: var(--gold); border-color: var(--gold) }
+.filters button:hover { color: white }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 42px clamp(16px,2vw,32px) }
+.picture { position: relative; overflow: hidden; border-radius: 3px; border: 1px solid #ffffff19; background: #161617 }
+.picture img, .large { width: 100%; height: auto }
+.view { position: absolute; inset: 0; width: 100% }
+.view span { position: absolute; bottom: 4%; right: 4%; width: 40px; height: 40px; color: var(--ivory) }
+.type { margin: 18px 0 5px; letter-spacing: .16em }
+h3 { font-size: clamp(20px,1.64vw,26px); line-height: 1.3 }
+h3 a { gap: 8px; padding: 3px 0 }
+h3 svg, footer svg, .all svg { color: var(--gold); width: 17px; height: 17px; flex: none }
+.price { color: #dedad2; font-size: 15px; margin-top: 4px }
+.note { margin-top: 40px; color: #b4b1ac; font-size: 13px }
+.films, footer { border-top: 1px solid var(--rule) }
+.film { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 6%; position: relative; z-index: 0; min-height: clamp(230px,19vw,270px); border: 1px solid #ddc19550; border-radius: 3px; overflow: hidden }
+.film img, .film::after { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100% }
+.film img { object-position: 77% center }
+.film::after { z-index: -1; content: ''; background: linear-gradient(0deg,#030407fa 2%,#04070a9c 38%,transparent 85%) }
+.film .circle { width: 48px; height: 48px; margin: auto 70% 0 0 }
+.film strong { flex: 1; font-size: clamp(17px,1.38vw,24px); line-height: 1.25 }
+.film:hover { border-color: var(--gold) }
+footer { padding: 32px 0; gap: 18px 3%; flex-wrap: wrap; font-size: 14px; color: #d5d2cb }
+footer .brand { margin-right: auto; color: var(--ivory) }
+footer a { gap: 8px; min-height: 44px }
+
+/* Quick look and shoppable screening */
+dialog { background: #101316; color: var(--ivory); border: 1px solid #dcb77860; width: min(92vw,940px); padding: 0; max-height: 92dvh; overscroll-behavior: contain }
+dialog::backdrop { background: #020407db }
+.close { width: 44px; height: 44px; position: absolute; right: 12px; top: 12px; z-index: 2; background: #060709eb }
+.detail-layout, .player-layout { display: grid; grid-template-columns: 50% 50%; align-items: center }
+.photo { position: relative }
+#flip { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); background: #050709e8; border: 1px solid var(--gold); padding: 10px 19px; border-radius: 22px; font-size: 14px; white-space: nowrap }
+#flip:hover { color: var(--gold) }
+.info, .reel { padding: 54px 9% 36px }
+dialog h2 { font-size: clamp(24px,2.45vw,36px); margin: 12px 0 }
+.description, .reel p { font-size: 15px; color: var(--pale); line-height: 1.7 }
+.buy { margin: 24px 0 10px }
+.listen a, #extras a, .all { gap: 10px; color: var(--gold); font-size: 14px; min-height: 44px; width: fit-content }
+.listen a:hover, #extras a:hover, .all:hover, .reel li a:hover { text-decoration: underline }
+#player { width: min(94vw, calc(49dvh + 420px), 920px) }
+.player-layout { grid-template-columns: min(49dvh, 48%) 1fr; align-items: stretch }
+video { width: 100%; height: 100%; aspect-ratio: 9/16; background: black; max-height: 88dvh; display: block; align-self: center }
+.reel { padding: 33px 24px 18px; align-self: center; max-height: 88dvh; overflow: auto }
+.reel h2 { font-size: clamp(20px,2vw,29px); padding-right: 18px }
+.reel p { font-size: 14px; line-height: 1.5 }
+.reel ol { padding: 0; margin: 16px 0; border-top: 1px solid var(--rule) }
+.reel li { border-bottom: 1px solid var(--rule); gap: 12px; padding: 4px 9px; font-size: 14px }
+.reel li[data-active] { background: #e7c68e14; box-shadow: inset 2px 0 var(--gold) }
+.reel li a { flex: 1; gap: 10px; min-height: 44px; line-height: 1.25 }
+.reel li button { gap: 4px; min-height: 44px }
+.reel li button:hover { color: white }
+.reel li a svg { margin-left: auto; width: 15px; flex: none }
+.reel li img { width: 40px; height: 40px }
+.reel .all { font-weight: 600 }
+#fallback a { text-decoration: underline }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .picture img, .film img { transition: transform .55s ease }
+  .picture:has(.view:hover) img, .film:hover img { transform: scale(1.045) }
+  a, button, .circle, .pins span { transition: color .2s, background .2s, opacity .2s }
+}
+@media (max-width: 1000px) {
+  .wrap { width: 91% }
+  .button { min-height: 48px; padding-inline: 14px; font-size: 14px; gap: 10px }
+  .trailer { gap: 7px; font-size: 14px }
+  .filters { gap: 12px }
+  .info { padding-inline: 7% }
+  .reel { padding-inline: 16px }
+  .reel li { gap: 8px; padding-inline: 5px }
+}
+@media (max-width: 760px) {
+  nav { min-height: 62px }
+  .brand { gap: 7px; font-size: clamp(12px,3.4vw,16px) }
+  .brand img { width: 34px; height: 34px }
+  .links { font-size: 11px; gap: 17px; letter-spacing: .09em }
+  .links a:nth-child(-n+2) { display: none }
+  .hero .wrap { display: flex; flex-direction: column-reverse }
+  .look { width: min(110%,540px); margin: -3% 0 -3% }
+  .copy { text-align: center; padding: 0 0 36px }
+  .actions, .eyeline { justify-content: center }
+  .eyeline { gap: 12px; font-size: 11px }
+  .eyeline img { width: 39px; height: 29px }
+  h1 { font-size: clamp(38px,10.7vw,58px); margin: 13px 0 }
+  .intro { width: min(100%,418px); margin: auto; text-wrap: balance; font-size: 15px; line-height: 1.55 }
+  .actions { margin-top: 21px }
+  .browse, .films { padding-block: 34px }
+  .heading { margin-bottom: 20px; gap: 9px; flex-direction: column; align-items: start }
+  .filters { font-size: 13px; gap: clamp(8px,3.2vw,20px) }
+  .filters button { padding-inline: 0 }
+  .browse .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 14px }
+  .view span { width: 32px; height: 32px }
+  .type { margin-top: 11px; font-size: 10px; letter-spacing: .1em }
+  h3 { font-size: clamp(16px,4vw,21px) }
+  h3 a { align-items: start; gap: 3px }
+  h3 svg { width: 14px; height: 18px }
+  .price { font-size: 14px; margin-top: 2px }
+  .note { margin-top: 24px }
+  .films .grid { grid-template-columns: 1fr; gap: 14px }
+  .film { min-height: clamp(188px,52vw,255px); padding: 20px }
+  .film .circle { margin-right: 80% }
+  .film strong { font-size: 20px }
+  footer { justify-content: center; gap: 4px 20px; padding-block: 24px; font-size: 13px }
+  footer .brand { width: 100%; justify-content: center }
+  .detail-layout, .player-layout { display: block }
+  #look, #player { width: min(94vw,480px) }
+  .large { max-height: 42dvh; object-fit: contain; background: #08090b }
+  .info, .reel { padding: 22px; max-height: none }
+  .description { line-height: 1.5; font-size: 14px }
+  .buy { margin-top: 18px; width: 100% }
+  .listen a { margin: auto }
+  .player-layout { display: flex; flex-direction: column; height: 92dvh }
+  video { height: min(57dvh, 166vw); flex: none; object-fit: contain }
+  .reel { padding: 12px 16px 16px }
+  .reel .tiny { display: none }
+  .reel h2 { margin: 3px 0 6px }
+  .reel ol { margin: 10px 0 }
+}
+@media (max-width: 379px) {
+  .filters { font-size: 12px; gap: 9px }
+  .filters span, .trailer small, .links .shop-link svg { display: none }
+  .actions { gap: 14px }
+  h3 { font-size: 14px }
+  .type { letter-spacing: .04em }
+  .links { gap: 12px; font-size: 10px }
+}
